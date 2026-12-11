@@ -20,6 +20,32 @@ Running findings log, kept current throughout Phase 0, not written only at the e
 
 **Fictional campaign (Step F).** Building a real multi-deliverable campaign on the canonical model + token engine was straightforward: four channel deliverables, each genuinely rendered from live token values (proven by mutating a token and re-rendering, not just asserted), with a deliberate, reasoned creative override recorded as a first-class entity rather than a silent hex edit. The one open gap: asset path resolution between "canonical repo-relative reference" and "a viewable rendered artifact" isn't solved yet — a real export adapter (Step H) needs to handle this properly, not via a one-off preview script hack.
 
+**Change-impact / brand change intelligence (Step G) — the central Phase 0 acceptance test, and it held up.**
+- A deterministic alias-graph walk (build the forward alias map once, invert it, BFS from the
+  changed token) correctly identifies every deliverable that transitively depends on a changed
+  token — no AI inference anywhere in the mechanism, matching the brief's explicit requirement.
+- The hardest part of this requirement — *not* blindly propagating a change onto a deliverable
+  that has an intentional override on the affected field — worked cleanly because Step D's
+  `IntentionalOverride` was modeled as a first-class entity from the start: the impact check
+  simply asks "does this deliverable's approved revision already own this field via an
+  override?" and skips it if so, while still correctly reaching that same deliverable when a
+  *different*, non-overridden field changes.
+- Proposals are generated as new `proposed` revisions via `brand-model`'s existing immutable
+  `reviseDeliverableRevision` — Step D's lifecycle rules did the heavy lifting here too; Step G
+  added no new mutation primitive, just a graph query that decides *which* deliverables to call
+  it on.
+- Verified non-destructively and non-silently: approved originals are asserted byte-for-byte
+  unchanged after a proposal is generated, and overrides are asserted to carry forward with
+  identical values rather than being dropped or auto-updated. `scripts/demo.mjs` prints a
+  human-readable report explicitly labeled "awaiting review" — nothing auto-approves.
+- **Real gap, not yet solved (see D8):** the dependency graph covers token aliases only. A
+  deliverable's dependency on a `BrandRule` or an `Asset` (e.g. "uses this logo," "must satisfy
+  this contrast rule") isn't tracked. This fixture's four deliverables only have token
+  dependencies, so it doesn't block Step G's own test, but any real implementation needs the
+  graph generalized to rule/asset dependencies, not just token aliases — this is likely the
+  single most consequential scope item for whichever option is chosen, since "brand change
+  intelligence" over a real brand system will mean far more rule/asset edges than token edges.
+
 ## Option A/B/C recommendation
 
-Not yet written — pending Steps G (change-impact demo) and H (portability export). Will be grounded in what those steps show about building real campaign/production workflow on top of this foundation, not just the module mechanism alone.
+Not yet written — pending Step H (portability export). Will be grounded in what that step shows about packaging a brand+campaign context and producing a real channel export, in addition to what Steps B–G already show.

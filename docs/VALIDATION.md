@@ -71,6 +71,79 @@ Built `packages/campaign-fixture/`: a fictional B2B brand ("Nordlight Systems," 
 
 **One fixed issue, logged for Step H:** the landing page's rendered HTML initially referenced the logo by its canonical repo-relative path (correct for the stored `Asset.fileRef`, but unresolvable when the HTML is opened directly from disk). `generate.mjs` now copies the asset alongside its preview output and rewrites that one reference *in the preview copy only*, with an explicit comment that this is a preview convenience, not what a real export adapter does — Step H's actual export package needs to solve this properly (asset copying/rewriting), not paper over it with a one-off script hack.
 
-## Step G–H
+## Step G: deterministic change-impact — the central Phase 0 acceptance test
+
+Built `packages/change-impact/`: a deterministic (not AI-inferred) token-alias dependency
+graph over the Step F campaign fixture, walking from a changed token to the deliverables
+that actually depend on it, and proposing new revisions that preserve approved originals
+and intentional overrides exactly.
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (run from `packages/change-impact/`) | **5 tests, 5 pass, 0 fail**, ~81ms. |
+| `node scripts/demo.mjs` | Produced the human-readable report quoted below, run live, not fabricated. |
+
+**Test coverage, not just the demo:**
+1. Alias-chain walk correctness — `transitivelyAffected` on a synthetic graph reaches every
+   transitive dependent, not just direct ones.
+2. **Selective impact (negative case):** changing `semantic.color.surface.default` affects
+   landing-page/social/email but correctly **excludes** display-ad, because display-ad's
+   approved revision records an `IntentionalOverride` for that exact field — the override,
+   not the live token, is authoritative there. This is the key proof that impact detection
+   respects overrides rather than blindly propagating every alias change.
+3. **Approved-original preservation:** a byte-for-byte snapshot of an approved
+   `DeliverableRevision` taken before `proposeRevisionsForChange` runs is asserted identical
+   afterward — proposing never mutates what's already approved.
+4. **Override preservation through impact:** changing `primitive.color.brand.600` (the source
+   of `semantic.color.action.primary`) impacts **all four** deliverables, including
+   display-ad — because the button/action color isn't the overridden field. The test asserts
+   display-ad's *new* proposed revision picks up the new action color while its two recorded
+   overrides (`surface.default`, `text.primary`) are carried forward as new override records
+   with the exact same values, never mutated or dropped.
+5. **Unrelated-change negative case:** changing a token only one deliverable actually declares
+   affects only that one deliverable, not the other three.
+
+**Actual `node scripts/demo.mjs` output** (changing `primitive.color.brand.600`, the brand's
+primary action color, from `#b64e32` to `#222299`):
+
+```
+Change: primitive.color.brand.600 -> #222299 (this is the brand's primary action color, #b64e32 before the change)
+
+Tokens transitively affected: primitive.color.brand.600, semantic.color.action.primary, component.button.primary.background, component.button.primary.border, component.input.borderFocus
+
+Impacted deliverables (4 of 4):
+  - landing-page (Launch landing page) — via semantic.color.action.primary
+  - social (Organic social announcement graphic) — via semantic.color.action.primary
+  - display-ad (Programmatic display ad (300x250)) — via semantic.color.action.primary
+  - email (Launch announcement email) — via semantic.color.action.primary
+
+Proposed revisions (awaiting review — nothing auto-approved):
+  - landing-page: deliverablerevision_531efb8c-... (approved) -> deliverablerevision_80241fed-... (proposed)
+    approved original deliverablerevision_531efb8c-... is untouched and still addressable.
+  - social: deliverablerevision_95cfcda5-... (approved) -> deliverablerevision_64ade53f-... (proposed)
+    approved original deliverablerevision_95cfcda5-... is untouched and still addressable.
+  - display-ad: deliverablerevision_398ac7d9-... (approved) -> deliverablerevision_15b79932-... (proposed)
+    carries forward 2 intentional override(s), unchanged: semantic.color.surface.default=#0a0a0a, semantic.color.text.primary=#f5f5f5
+    approved original deliverablerevision_398ac7d9-... is untouched and still addressable.
+  - email: deliverablerevision_4b37b902-... (approved) -> deliverablerevision_06cedfdb-... (proposed)
+    approved original deliverablerevision_4b37b902-... is untouched and still addressable.
+```
+
+(IDs truncated here for readability; the real output has full UUIDs and will differ run to
+run since `createId` generates fresh UUIDs each run — the structure and the override-preservation
+line are what matter, and are identical on every run.)
+
+**What this demonstrates, directly against the brief's Step G requirement:** a single changed
+primitive token is traced, by pure graph traversal, to every deliverable that depends on it;
+deliverables with a conflicting intentional override are neither silently overwritten nor
+silently skipped — their override is preserved and explicitly reported; every approved
+original remains addressable and untouched; and the proposed revisions are inspectable
+output, not an auto-applied mutation.
+
+**Known gap**, carried to `docs/HANDOFF.md`: this only tracks token-alias dependencies.
+Tracking `BrandRule`/`Asset` dependencies (e.g. "this deliverable uses this logo asset")
+is not implemented in Phase 0 — see `packages/change-impact/README.md`.
+
+## Step H
 
 Not yet run — pending.

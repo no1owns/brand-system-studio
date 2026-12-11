@@ -43,3 +43,24 @@ Rationale: `itspatmorgan/design-studio` and `no1owns/brand-system-studio` are se
 Decision: after finding that adding any team module breaks `src/platform/node/lib/reference-links.test.js` (it hardcodes a glob-pattern expectation that assumes zero team modules exist), leave that test as-is rather than editing it.
 
 Rationale: `AGENTS.md`'s "keep upstream core untouched where possible" and the broader guardrail against unauthorized modification of the reference platform's own code. The failure is fully diagnosed and attributable to the test's own hardcoded assumption (confirmed by comparing actual vs. expected output — the production glob-generation code is correct for a mixed supplied/team module set); it does not indicate a defect in our module or in how we used the documented contract. Recorded honestly in `docs/VALIDATION.md` as 412/413 passing, not reported as "all tests pass."
+
+## D8: change-impact tracks token aliases only, and carries overrides forward as new records
+
+Decision: `packages/change-impact`'s dependency graph (Step G) covers only token `{alias}`
+references. It does not (yet) track a deliverable's dependency on `BrandRule`s or `Asset`s.
+When a proposed revision is generated for a deliverable that already carries an
+`IntentionalOverride`, the override is never mutated in place — a new `IntentionalOverride`
+record is created pointing at the new revision's id, with the identical value, and the old
+one is left untouched alongside the old (still-approved) revision.
+
+Rationale: the brief's Step G language ("deterministic dependency tracking," "preserving
+overrides/approved originals") is satisfied by the token-alias graph alone for Phase 0's
+fictional fixture, since every deliverable's only real external dependency in this fixture
+is on tokens. Extending the graph to rules/assets is a straightforward generalization of the
+same reverse-map-and-walk approach, but building it without a second fixture that actually
+exercises rule/asset dependencies would be speculative work ahead of need — flagged in
+`packages/change-impact/README.md` and `docs/HANDOFF.md` as a concrete scope gap for whichever
+option is chosen, not solved here. Carrying overrides forward as new records (rather than
+reusing the old override's id) follows the same immutability discipline as `brand-model`'s
+revision lifecycle (D-pattern established for Step D): nothing already approved, including an
+approved override, is ever mutated after the fact.

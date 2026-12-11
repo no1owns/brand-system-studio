@@ -117,3 +117,17 @@ export function renderEmail(system, theme, identity) {
 </body></html>
 `;
 }
+
+// One dispatcher by channel, so a caller that only knows a deliverable's
+// channel (change-impact's propose step, Step G) doesn't need to know each
+// render function's own signature. `options.logoRef` only matters for
+// landing-page; `options.overrides` only matters where a deliverable has
+// recorded intentional overrides (e.g. display-ad) — both are ignored by
+// the channels that don't use them.
+export function renderDeliverable(channel, system, theme, identity, options = {}) {
+  if (channel === 'landing-page') return { html: renderLandingPage(system, theme, identity, { logoRef: options.logoRef }) };
+  if (channel === 'social') return { svg: renderSocialGraphic(system, theme, identity) };
+  if (channel === 'display-ad') return { html: renderDisplayAd(system, theme, identity, options.overrides ?? {}) };
+  if (channel === 'email') return { html: renderEmail(system, theme, identity) };
+  throw new Error(`renderAdapters: no render adapter for channel "${channel}"`);
+}
