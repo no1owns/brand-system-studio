@@ -144,6 +144,39 @@ output, not an auto-applied mutation.
 Tracking `BrandRule`/`Asset` dependencies (e.g. "this deliverable uses this logo asset")
 is not implemented in Phase 0 — see `packages/change-impact/README.md`.
 
-## Step H
+## Step H: portability — a self-describing context package and a real channel export
 
-Not yet run — pending.
+Built `packages/portability/`: assembles the Step F fictional brand + campaign into one
+self-describing package (tokens, identity/messaging, rules, asset manifest, campaign
+brief, per-deliverable manifests, dependency/schema versions, agent-readable
+instructions) plus one real, genuinely portable channel export.
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (run from `packages/portability/`) | **5 tests, 5 pass, 0 fail**, ~77ms. |
+| `node scripts/generate.mjs` | Wrote `fixtures/output/package/{manifest.json, identity.json, tokens.json, tokens.css, rules.json, assets-manifest.json, campaign-brief.json, deliverables/{landing-page,social,display-ad,email}.json, exports/landing-page.html, AGENTS.md, README.md}` and `fixtures/output/nordlight-context-package.zip` (48,519 bytes, 14 text entries). |
+| Screenshot of `exports/landing-page.html`, via Playwright against the actual Design Studio checkout's pinned browser (same method as Step F) | Confirmed the self-contained export — logo inlined as a base64 `data:` URI, no relative file path — renders correctly: logo, heading typography, messaging pillars, and the action-color button all present. Screenshot sent to the user. |
+
+**Four kinds, each with real content, not just a label:**
+- **`editable-source`** — `identity.json`, `tokens.json` (a real DTCG export via `token-engine`'s existing `exportThemeTokens`, not hand-typed), `rules.json`, `assets-manifest.json`, `campaign-brief.json`, `deliverables/*.json` (each one the actual `Deliverable` + current `DeliverableRevision` + its `IntentionalOverride`s, serialized — not a re-authored summary).
+- **`rendered`** — `tokens.css` (from `token-engine`'s existing CSS exporter) and `exports/landing-page.html` (from `campaign-fixture`'s `renderDeliverable()`, the same dispatcher Step G calls — proven in `tests/contextPackage.test.mjs` to change when the underlying token changes, same "mutate and re-render" proof pattern as Step F/G).
+- **`preview`** — `exports/landing-page-preview.png`, generated separately (needs a real browser), explicitly labeled "human review only, not a deliverable."
+- **`instructions`** — `AGENTS.md` and `README.md`, telling a consumer (human or agent) how to read the rest, and pointing at `manifest.json`'s `productionReady: false` field before using anything here outside a review context.
+
+**Explicitly not claimed:** `manifest.json`'s `productionReady` field is `false` for every
+package this tool generates, with a `productionReadyNote` naming what hasn't been
+validated (no accessibility audit beyond Step C's single contrast check, no cross-client
+email testing, no real brand assets).
+
+**Verified by test, not just asserted in prose:**
+1. `manifest.json` lists a file of every kind (`editable-source`/`rendered`/`preview`/`instructions`/`manifest`) and defines what each kind means.
+2. `tokens.json` is a structurally real DTCG export (`primitive`/`semantic`/`component` groups present, with the actual alias reference `semantic.color.action.primary.$value === '{primitive.color.brand.600}'`), not hand-typed JSON.
+3. `deliverables/display-ad.json` preserves both recorded `IntentionalOverride`s with their exact values and reasons.
+4. `exports/landing-page.html` is self-contained (asserted: contains an inlined `data:image/svg+xml;base64,` logo, does **not** contain the repo-relative asset path) and genuinely re-renders when the underlying brand token changes (mutate `primitive.color.brand.600`, rebuild the package, assert the new hex appears and the old one doesn't).
+5. The full file set round-trips through a real ZIP archive (End-Of-Central-Directory signature check, entry count matches file count).
+
+**Known gaps**, carried to `docs/HANDOFF.md`: only the landing page was made into a fully
+portable standalone export (the other three channels' content lives in their
+`deliverables/*.json` editable-source records, not as separately-exported standalone
+files); the vendored ZIP writer is text-only, so the preview PNG ships alongside the
+archive rather than inside it; no package integrity/checksum mechanism exists yet.

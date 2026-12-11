@@ -64,3 +64,24 @@ option is chosen, not solved here. Carrying overrides forward as new records (ra
 reusing the old override's id) follows the same immutability discipline as `brand-model`'s
 revision lifecycle (D-pattern established for Step D): nothing already approved, including an
 approved override, is ever mutated after the fact.
+
+## D9: only one channel gets a fully portable standalone export; the vendored ZIP writer stays text-only
+
+Decision: for Step H's context package, only the landing page is rendered into a fully
+self-contained, portable export file (`exports/landing-page.html`, with its logo inlined
+as a base64 `data:` URI). The other three deliverables (social, display-ad, email) are
+represented as `editable-source` records (`deliverables/*.json`, each containing the
+actual `DeliverableRevision` content) but are not separately re-exported as their own
+standalone portable files. Separately, the package's ZIP bundling reuses `token-engine`'s
+existing ZIP writer as-is (text entries only) rather than extending it for binary
+content, so the preview PNG ships alongside the archive instead of inside it.
+
+Rationale: producing a second, third, and fourth self-contained export would exercise
+exactly the same technique already proven once (resolve live tokens, inline the one
+asset reference) — it would demonstrate repetition, not new capability, and the brief
+asks for "at least one real channel-appropriate export." Extending the ZIP writer to
+handle binary entries is a small, mechanical change, but Phase 0's guardrail against
+"unnecessary dependencies and premature feature development" argues for not building it
+until a real need for a mixed text/binary archive exists. Both gaps are recorded in
+`packages/portability/README.md` and `docs/HANDOFF.md` as concrete, named scope items for
+whichever option is chosen — not silently dropped.

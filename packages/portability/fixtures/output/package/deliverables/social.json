@@ -1,0 +1,31 @@
+{
+  "kind": "editable-source",
+  "deliverable": {
+    "id": "deliverable_7535b299-6b67-4615-9d00-525310e01292",
+    "channel": "social",
+    "name": "Organic social announcement graphic",
+    "dependsOn": [
+      {
+        "type": "token",
+        "path": "semantic.color.surface.default"
+      },
+      {
+        "type": "token",
+        "path": "semantic.color.action.primary"
+      },
+      {
+        "type": "token",
+        "path": "semantic.typography.heading.2"
+      }
+    ],
+    "currentRevisionId": "deliverablerevision_e341c002-8e03-4ada-8c2c-88e1d1543b01"
+  },
+  "currentRevision": {
+    "id": "deliverablerevision_e341c002-8e03-4ada-8c2c-88e1d1543b01",
+    "status": "approved",
+    "basedOnBrandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
+    "createdAt": "2026-12-11T05:09:32.482Z",
+    "overrideIds": []
+  },
+  "intentionalOverrides": []
+}

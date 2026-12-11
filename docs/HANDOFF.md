@@ -46,6 +46,40 @@ Running findings log, kept current throughout Phase 0, not written only at the e
   single most consequential scope item for whichever option is chosen, since "brand change
   intelligence" over a real brand system will mean far more rule/asset edges than token edges.
 
+**Portability (Step H).** Packaging the Step F/G data into a self-describing, four-kind-labeled context package (editable source / rendered / preview / instructions, with `productionReady: false` stated explicitly) was straightforward, and produced one genuinely portable channel export — the landing page, with its logo inlined as a base64 `data:` URI, verified by actually opening it standalone in a browser (screenshot sent to the user), not just by inspecting markup. **The same shell-independence signal as Step G, repeated:** this package depends only on `token-engine`, `brand-model`, and `campaign-fixture` — zero dependency on Design Studio or any workspace UI. Known gaps: only one of four channels got a fully self-contained export file (the other three are editable-source records, not separately re-exported — D9); the vendored ZIP writer is text-only, so the preview screenshot ships alongside the archive, not inside it.
+
+## Self-check against `docs/phase-0.md`'s own acceptance checklist
+
+| Acceptance bullet | Status |
+| --- | --- |
+| Clean pinned upstream build/test baseline, documented commands and results. | Met — Step B, 413/413. |
+| Existing token tests pass after extraction; new schema and dependency tests pass. | Met — Step C 96/96, Step D 18/18, Step G 5/5, Step H 5/5. |
+| All four campaign outputs use shared brand references, not copied values. | Met — Step F's tests prove this by mutating a token and re-rendering; Step G/H's tests repeat the same proof independently. |
+| Change impact identifies affected outputs accurately, preserves approvals and overrides. | Met — Step G, both the inclusion and exclusion cases tested. |
+| Module boundaries pass; no broad core patches needed. | Met, with one caveat — Step E needed zero platform-core edits, but did surface one upstream test (`reference-links.test.js`) that breaks on any team module; worked around, not patched (D7). |
+| Portable bundle can be read without workspace; no private data in public repo. | Met — Step H; the bundle is pure JSON/HTML/CSS text plus one fictional SVG, readable with no code from this repo. Fictional-brand-only confirmed throughout (no real client data anywhere in the repo). |
+| No production deployment or changes to ForgeHQ. | Met — nothing deployed; ForgeHQ was never touched, only read from `origin/main` for extraction. |
+
+**One deviation from `docs/phase-0.md`'s own Sequence item 5**, noted here rather than silently absorbed: it calls for "two application systems"; Step F built one (`paidSocialSystem`, with a recorded rule exception). The `ApplicationSystem` entity and the rule-exception mechanism are both exercised and tested either way — a second application system would exercise the same mechanism again, not a new one — but this is flagged explicitly rather than quietly treated as equivalent to what was asked for.
+
 ## Option A/B/C recommendation
 
-Not yet written — pending Step H (portability export). Will be grounded in what that step shows about packaging a brand+campaign context and producing a real channel export, in addition to what Steps B–G already show.
+**Primary recommendation: Option B — retain the extracted components (token engine, canonical brand/campaign model, change-impact, portability) and treat the workspace shell as a separate, lower-stakes decision, not a dependency the rest of the system is built on.**
+
+The strongest evidence Phase 0 produced is about *where the dependency on Design Studio actually sits*. Of the five implementation packages built:
+
+- `token-engine`, `brand-model`, `campaign-fixture`, `change-impact`, and `portability` — **all five** — are plain Node packages with **zero dependency on Design Studio**. They were built, tested (96 + 18 + 6 + 5 + 5 = 130 passing tests), and demonstrated entirely headlessly, via `node --test`, with no workspace shell running at all.
+- **Only Step E** (one workspace UI module) touched Design Studio, and only to prove that a *view* onto the canonical model could be built inside it without core modification.
+
+In other words: the hard, differentiating part of this platform — the canonical data model, the token engine, deterministic change-impact tracking, and portable export packaging — is already shell-agnostic. It does not require Design Studio, or any particular UI framework, to exist or to be correct. This directly answers the Phase 0 brief's own framing ("evaluate, not blindly adopt, Design Studio as a *replaceable* workspace shell") with a concrete result: it is, in practice, already decoupled, not just decouplable in theory.
+
+**What Option A (continue extending Design Studio) would need to become fully viable**, based on concrete friction found, not speculation:
+1. **Solve the vendoring gap (D6).** `brand-model` had to be copy-pasted into the Design Studio checkout for Step E, because the two are separate, unrelated Git repositories with no workspace link. A real adoption of Option A needs either a monorepo merge or `brand-model`/`token-engine` published as real installable packages — otherwise every module duplicates and drifts from the canonical source.
+2. **Treat `reference-links.test.js` (D7) as a real, if minor, upstream maturity signal.** The module extension mechanism itself worked correctly and needed no core patch, but this is evidently the first team module most of the release suite's own tests have been run against. Low risk, but worth the owner's awareness before committing to this platform as the long-term shell.
+3. Accept that Design Studio brings its own toolchain constraints (Node 24/pnpm 12 pin, its own Biome/Husky/Playwright setup, its own contributor/ownership-tier model) as a standing cost, not a one-time one.
+
+**Option A is not disqualified** — Step E's result is a genuine, positive data point: the documented extension mechanism worked exactly as documented, data survived disable/re-enable, and no upstream code had to be changed. If the owner wants a ready-made, actively-maintained workspace UI and is willing to resolve the vendoring gap, Option A is a reasonable path, not a rejected one.
+
+**Option C (adopt a different reference architecture) is not recommended on current evidence.** Nothing in Phase 0 surfaced a concrete deficiency in Design Studio that another platform would specifically solve — no stop condition was hit, no feature proved structurally unsupportable. Choosing Option C now would mean abandoning a working, tested integration (Step E) in favor of an unevaluated alternative, without a specific reason found in this feasibility check to do so. If a specific competing platform is a live candidate, it deserves its own Step-B-style baseline run before being weighed seriously — that work hasn't been done and shouldn't be assumed.
+
+**Recommended next step, concretely:** proceed as if Option B is the default — keep building on the shell-agnostic packages (`token-engine`, `brand-model`, `change-impact`, `portability`) as the real product substance — while leaving the Step E Brand Foundation module in place as a working proof that Design Studio remains available as *one* possible front-end, not the only one, pending a decision on solving the vendoring gap (D6) if Option A is chosen later. This keeps the architecture-defining decision (which the brief itself flags as a stop condition — "a choice that would materially change product direction") genuinely open for the owner, rather than foreclosed by an implementation detail of how Phase 0 happened to be built.

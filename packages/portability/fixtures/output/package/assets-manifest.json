@@ -1,0 +1,13 @@
+[
+  {
+    "id": "asset_0c3ab299-1c33-42b1-bec3-ce7a91450857",
+    "name": "Primary mark",
+    "kind": "logo",
+    "fileRef": "packages/campaign-fixture/assets/nordlight-mark.svg",
+    "tags": [
+      "logo",
+      "primary"
+    ],
+    "schemaVersion": "0.1.0"
+  }
+]

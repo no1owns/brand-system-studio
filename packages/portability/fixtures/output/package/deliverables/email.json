@@ -1,0 +1,31 @@
+{
+  "kind": "editable-source",
+  "deliverable": {
+    "id": "deliverable_2b3479b4-3092-4b28-aaff-4ed27d57e803",
+    "channel": "email",
+    "name": "Launch announcement email",
+    "dependsOn": [
+      {
+        "type": "token",
+        "path": "semantic.color.surface.default"
+      },
+      {
+        "type": "token",
+        "path": "semantic.color.action.primary"
+      },
+      {
+        "type": "token",
+        "path": "semantic.typography.body.default"
+      }
+    ],
+    "currentRevisionId": "deliverablerevision_bc00f66b-fcdd-4a07-9b06-ae2a8d9966c0"
+  },
+  "currentRevision": {
+    "id": "deliverablerevision_bc00f66b-fcdd-4a07-9b06-ae2a8d9966c0",
+    "status": "approved",
+    "basedOnBrandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
+    "createdAt": "2026-12-11T05:09:32.483Z",
+    "overrideIds": []
+  },
+  "intentionalOverrides": []
+}
