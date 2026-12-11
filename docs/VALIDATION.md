@@ -28,6 +28,16 @@ Extracted `no1owns/ForgeHQ`'s `projects/brand-system-studio/source/src/{tokens,e
 
 **Not carried forward:** `useProjectStore` (React hook) and its `localStorage` persistence, and the UI components (`TokenStyleSheet.jsx`, `ExportDialog.jsx`) — intentionally left out of the canonical engine package; see `docs/DECISIONS.md` D5.
 
-## Step D–H
+## Step D: canonical brand data model
+
+Built `packages/brand-model/`: versioned schemas, stable ids, and an immutability-enforcing lifecycle for Brand, Brand version, Asset, Brand rule, Application system, Project, Campaign, Deliverable, Deliverable revision, Approval, and Intentional override.
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (run from `packages/brand-model/`) | **18 tests, 18 pass, 0 fail**, ~60ms. |
+
+The lifecycle tests directly verify the "approved revisions are immutable" guarantee: `tests/lifecycle.test.mjs` takes a byte-for-byte snapshot of an approved `brandversion`/`deliverablerevision` before calling `reviseBrandVersion`/`reviseDeliverableRevision`, then asserts the original is unchanged and the new object is a distinct, unapproved successor linked by `supersedes`. A three-revision chain test confirms every earlier approved revision stays addressable and untouched after two further rounds of revise/approve.
+
+## Step E–H
 
 Not yet run — pending.
