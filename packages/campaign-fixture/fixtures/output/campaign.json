@@ -1,0 +1,1366 @@
+{
+  "brand": {
+    "id": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:58:30.656Z",
+    "name": "Nordlight Systems",
+    "versionIds": [
+      "brandversion_83f9c226-0953-4cde-88e7-da585058715f"
+    ],
+    "currentVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f"
+  },
+  "version": {
+    "id": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:58:30.657Z",
+    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "versionNumber": 1,
+    "status": "approved",
+    "identity": {
+      "name": "Nordlight Systems",
+      "tagline": "Infrastructure that stays boring on purpose.",
+      "voice": "plain, confident, low-hype — we earn trust by being right, not by being loud",
+      "messagingPillars": [
+        "reliability",
+        "transparency",
+        "operator-first"
+      ]
+    },
+    "tokens": {
+      "primitive": {
+        "color": {
+          "$type": "color",
+          "brand": {
+            "50": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.984,
+                  0.945,
+                  0.937
+                ],
+                "alpha": 1,
+                "hex": "#fbf1ef"
+              }
+            },
+            "100": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.957,
+                  0.867,
+                  0.843
+                ],
+                "alpha": 1,
+                "hex": "#f4ddd7"
+              }
+            },
+            "200": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.922,
+                  0.761,
+                  0.718
+                ],
+                "alpha": 1,
+                "hex": "#ebc2b7"
+              }
+            },
+            "300": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.875,
+                  0.616,
+                  0.545
+                ],
+                "alpha": 1,
+                "hex": "#df9d8b"
+              }
+            },
+            "400": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.827,
+                  0.471,
+                  0.373
+                ],
+                "alpha": 1,
+                "hex": "#d3785f"
+              }
+            },
+            "500": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.784,
+                  0.337,
+                  0.216
+                ],
+                "alpha": 1,
+                "hex": "#c85637"
+              }
+            },
+            "600": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.714,
+                  0.306,
+                  0.196
+                ],
+                "alpha": 1,
+                "hex": "#b64e32"
+              }
+            },
+            "700": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.518,
+                  0.224,
+                  0.141
+                ],
+                "alpha": 1,
+                "hex": "#843924"
+              }
+            },
+            "800": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.376,
+                  0.161,
+                  0.102
+                ],
+                "alpha": 1,
+                "hex": "#60291a"
+              }
+            },
+            "900": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.22,
+                  0.094,
+                  0.059
+                ],
+                "alpha": 1,
+                "hex": "#38180f"
+              }
+            }
+          },
+          "neutral": {
+            "0": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1,
+                  1,
+                  1
+                ],
+                "alpha": 1,
+                "hex": "#ffffff"
+              }
+            },
+            "50": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.969,
+                  0.969,
+                  0.969
+                ],
+                "alpha": 1,
+                "hex": "#f7f7f7"
+              }
+            },
+            "100": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.929,
+                  0.929,
+                  0.929
+                ],
+                "alpha": 1,
+                "hex": "#ededed"
+              }
+            },
+            "200": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.851,
+                  0.851,
+                  0.847
+                ],
+                "alpha": 1,
+                "hex": "#d9d9d8"
+              }
+            },
+            "300": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.753,
+                  0.753,
+                  0.745
+                ],
+                "alpha": 1,
+                "hex": "#c0c0be"
+              }
+            },
+            "400": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.624,
+                  0.624,
+                  0.616
+                ],
+                "alpha": 1,
+                "hex": "#9f9f9d"
+              }
+            },
+            "500": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.506,
+                  0.502,
+                  0.494
+                ],
+                "alpha": 1,
+                "hex": "#81807e"
+              }
+            },
+            "600": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.384,
+                  0.38,
+                  0.376
+                ],
+                "alpha": 1,
+                "hex": "#626160"
+              }
+            },
+            "700": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.275,
+                  0.271,
+                  0.267
+                ],
+                "alpha": 1,
+                "hex": "#464544"
+              }
+            },
+            "800": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.18,
+                  0.18,
+                  0.176
+                ],
+                "alpha": 1,
+                "hex": "#2e2e2d"
+              }
+            },
+            "900": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.102,
+                  0.102,
+                  0.098
+                ],
+                "alpha": 1,
+                "hex": "#1a1a19"
+              }
+            },
+            "950": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.051,
+                  0.051,
+                  0.051
+                ],
+                "alpha": 1,
+                "hex": "#0d0d0d"
+              }
+            }
+          },
+          "success": {
+            "500": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.184,
+                  0.62,
+                  0.345
+                ],
+                "alpha": 1,
+                "hex": "#2f9e58"
+              }
+            },
+            "600": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.122,
+                  0.478,
+                  0.251
+                ],
+                "alpha": 1,
+                "hex": "#1f7a40"
+              }
+            }
+          },
+          "warning": {
+            "500": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.788,
+                  0.541,
+                  0.106
+                ],
+                "alpha": 1,
+                "hex": "#c98a1b"
+              }
+            },
+            "600": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.612,
+                  0.416,
+                  0.071
+                ],
+                "alpha": 1,
+                "hex": "#9c6a12"
+              }
+            }
+          },
+          "error": {
+            "500": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.776,
+                  0.251,
+                  0.184
+                ],
+                "alpha": 1,
+                "hex": "#c6402f"
+              }
+            },
+            "600": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.612,
+                  0.18,
+                  0.125
+                ],
+                "alpha": 1,
+                "hex": "#9c2e20"
+              }
+            }
+          },
+          "info": {
+            "500": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.184,
+                  0.498,
+                  0.788
+                ],
+                "alpha": 1,
+                "hex": "#2f7fc9"
+              }
+            },
+            "600": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.122,
+                  0.369,
+                  0.612
+                ],
+                "alpha": 1,
+                "hex": "#1f5e9c"
+              }
+            }
+          }
+        },
+        "font": {
+          "family": {
+            "$type": "fontFamily",
+            "heading": {
+              "$value": [
+                "Fraunces",
+                "Georgia",
+                "serif"
+              ],
+              "$description": "Bundled/system source: bundled."
+            },
+            "body": {
+              "$value": [
+                "Arial",
+                "Helvetica",
+                "sans-serif"
+              ],
+              "$description": "Bundled/system source: system."
+            }
+          },
+          "weight": {
+            "$type": "fontWeight",
+            "heading": {
+              "$value": 500,
+              "$description": "Nearest weight Fraunces actually ships."
+            },
+            "body": {
+              "$value": 400
+            }
+          },
+          "size": {
+            "$type": "dimension",
+            "xs": {
+              "$value": {
+                "value": 10.2,
+                "unit": "px"
+              }
+            },
+            "sm": {
+              "$value": {
+                "value": 12.8,
+                "unit": "px"
+              }
+            },
+            "base": {
+              "$value": {
+                "value": 16,
+                "unit": "px"
+              }
+            },
+            "lg": {
+              "$value": {
+                "value": 20,
+                "unit": "px"
+              }
+            },
+            "xl": {
+              "$value": {
+                "value": 25,
+                "unit": "px"
+              }
+            },
+            "2xl": {
+              "$value": {
+                "value": 31.3,
+                "unit": "px"
+              }
+            },
+            "3xl": {
+              "$value": {
+                "value": 39.1,
+                "unit": "px"
+              }
+            },
+            "4xl": {
+              "$value": {
+                "value": 48.8,
+                "unit": "px"
+              }
+            },
+            "5xl": {
+              "$value": {
+                "value": 61,
+                "unit": "px"
+              }
+            }
+          },
+          "lineHeight": {
+            "$type": "number",
+            "tight": {
+              "$value": 1.1
+            },
+            "normal": {
+              "$value": 1.5
+            },
+            "relaxed": {
+              "$value": 1.7
+            }
+          },
+          "letterSpacing": {
+            "$type": "dimension",
+            "tight": {
+              "$value": {
+                "value": -0.02,
+                "unit": "rem"
+              }
+            },
+            "normal": {
+              "$value": {
+                "value": 0,
+                "unit": "rem"
+              }
+            },
+            "wide": {
+              "$value": {
+                "value": 0.04,
+                "unit": "rem"
+              }
+            }
+          }
+        },
+        "dimension": {
+          "radius": {
+            "$type": "dimension",
+            "none": {
+              "$value": {
+                "value": 0,
+                "unit": "px"
+              }
+            },
+            "sm": {
+              "$value": {
+                "value": 2,
+                "unit": "px"
+              }
+            },
+            "md": {
+              "$value": {
+                "value": 4,
+                "unit": "px"
+              }
+            },
+            "lg": {
+              "$value": {
+                "value": 8,
+                "unit": "px"
+              }
+            },
+            "full": {
+              "$value": {
+                "value": 999,
+                "unit": "px"
+              }
+            }
+          },
+          "space": {
+            "0": {
+              "$value": {
+                "value": 0,
+                "unit": "px"
+              }
+            },
+            "1": {
+              "$value": {
+                "value": 4,
+                "unit": "px"
+              }
+            },
+            "2": {
+              "$value": {
+                "value": 8,
+                "unit": "px"
+              }
+            },
+            "3": {
+              "$value": {
+                "value": 12,
+                "unit": "px"
+              }
+            },
+            "4": {
+              "$value": {
+                "value": 16,
+                "unit": "px"
+              }
+            },
+            "6": {
+              "$value": {
+                "value": 24,
+                "unit": "px"
+              }
+            },
+            "8": {
+              "$value": {
+                "value": 32,
+                "unit": "px"
+              }
+            },
+            "12": {
+              "$value": {
+                "value": 48,
+                "unit": "px"
+              }
+            },
+            "16": {
+              "$value": {
+                "value": 64,
+                "unit": "px"
+              }
+            },
+            "$type": "dimension"
+          },
+          "borderWidth": {
+            "$type": "dimension",
+            "thin": {
+              "$value": {
+                "value": 1,
+                "unit": "px"
+              }
+            },
+            "default": {
+              "$value": {
+                "value": 1.5,
+                "unit": "px"
+              }
+            },
+            "thick": {
+              "$value": {
+                "value": 2.5,
+                "unit": "px"
+              }
+            }
+          },
+          "contentWidth": {
+            "$type": "dimension",
+            "$value": {
+              "value": 1100,
+              "unit": "px"
+            }
+          },
+          "gutter": {
+            "$type": "dimension",
+            "$value": {
+              "value": 24,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "semanticByTheme": {
+        "light": {
+          "color": {
+            "$type": "color",
+            "text": {
+              "primary": {
+                "$value": "{primitive.color.neutral.900}"
+              },
+              "muted": {
+                "$value": "{primitive.color.neutral.600}"
+              },
+              "inverse": {
+                "$value": "{primitive.color.neutral.0}"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "{primitive.color.neutral.0}"
+              },
+              "raised": {
+                "$value": "{primitive.color.neutral.50}"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "{primitive.color.neutral.200}"
+              },
+              "strong": {
+                "$value": "{primitive.color.neutral.400}"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "{primitive.color.brand.600}"
+              },
+              "secondary": {
+                "$value": "{primitive.color.brand.200}"
+              }
+            },
+            "status": {
+              "success": {
+                "$value": "{primitive.color.success.600}"
+              },
+              "warning": {
+                "$value": "{primitive.color.warning.600}"
+              },
+              "error": {
+                "$value": "{primitive.color.error.600}"
+              },
+              "info": {
+                "$value": "{primitive.color.info.600}"
+              }
+            }
+          },
+          "typography": {
+            "heading": {
+              "1": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.heading}",
+                  "fontSize": "{primitive.font.size.4xl}",
+                  "fontWeight": "{primitive.font.weight.heading}",
+                  "lineHeight": "{primitive.font.lineHeight.tight}",
+                  "letterSpacing": "{primitive.font.letterSpacing.tight}"
+                }
+              },
+              "2": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.heading}",
+                  "fontSize": "{primitive.font.size.2xl}",
+                  "fontWeight": "{primitive.font.weight.heading}",
+                  "lineHeight": "{primitive.font.lineHeight.tight}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              },
+              "3": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.heading}",
+                  "fontSize": "{primitive.font.size.xl}",
+                  "fontWeight": "{primitive.font.weight.heading}",
+                  "lineHeight": "{primitive.font.lineHeight.normal}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              }
+            },
+            "body": {
+              "default": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.body}",
+                  "fontSize": "{primitive.font.size.base}",
+                  "fontWeight": "{primitive.font.weight.body}",
+                  "lineHeight": "{primitive.font.lineHeight.normal}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              },
+              "small": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.body}",
+                  "fontSize": "{primitive.font.size.sm}",
+                  "fontWeight": "{primitive.font.weight.body}",
+                  "lineHeight": "{primitive.font.lineHeight.normal}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              }
+            }
+          }
+        },
+        "dark": {
+          "color": {
+            "$type": "color",
+            "text": {
+              "primary": {
+                "$value": "{primitive.color.neutral.50}"
+              },
+              "muted": {
+                "$value": "{primitive.color.neutral.300}"
+              },
+              "inverse": {
+                "$value": "{primitive.color.neutral.950}"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "{primitive.color.neutral.950}"
+              },
+              "raised": {
+                "$value": "{primitive.color.neutral.900}"
+              }
+            },
+            "border": {
+              "subtle": {
+                "$value": "{primitive.color.neutral.700}"
+              },
+              "strong": {
+                "$value": "{primitive.color.neutral.500}"
+              }
+            },
+            "action": {
+              "primary": {
+                "$value": "{primitive.color.brand.400}"
+              },
+              "secondary": {
+                "$value": "{primitive.color.brand.800}"
+              }
+            },
+            "status": {
+              "success": {
+                "$value": "{primitive.color.success.500}"
+              },
+              "warning": {
+                "$value": "{primitive.color.warning.500}"
+              },
+              "error": {
+                "$value": "{primitive.color.error.500}"
+              },
+              "info": {
+                "$value": "{primitive.color.info.500}"
+              }
+            }
+          },
+          "typography": {
+            "heading": {
+              "1": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.heading}",
+                  "fontSize": "{primitive.font.size.4xl}",
+                  "fontWeight": "{primitive.font.weight.heading}",
+                  "lineHeight": "{primitive.font.lineHeight.tight}",
+                  "letterSpacing": "{primitive.font.letterSpacing.tight}"
+                }
+              },
+              "2": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.heading}",
+                  "fontSize": "{primitive.font.size.2xl}",
+                  "fontWeight": "{primitive.font.weight.heading}",
+                  "lineHeight": "{primitive.font.lineHeight.tight}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              },
+              "3": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.heading}",
+                  "fontSize": "{primitive.font.size.xl}",
+                  "fontWeight": "{primitive.font.weight.heading}",
+                  "lineHeight": "{primitive.font.lineHeight.normal}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              }
+            },
+            "body": {
+              "default": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.body}",
+                  "fontSize": "{primitive.font.size.base}",
+                  "fontWeight": "{primitive.font.weight.body}",
+                  "lineHeight": "{primitive.font.lineHeight.normal}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              },
+              "small": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{primitive.font.family.body}",
+                  "fontSize": "{primitive.font.size.sm}",
+                  "fontWeight": "{primitive.font.weight.body}",
+                  "lineHeight": "{primitive.font.lineHeight.normal}",
+                  "letterSpacing": "{primitive.font.letterSpacing.normal}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "component": {
+        "button": {
+          "primary": {
+            "background": {
+              "$type": "color",
+              "$value": "{semantic.color.action.primary}"
+            },
+            "backgroundHover": {
+              "$type": "color",
+              "$value": "{primitive.color.brand.700}"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "{semantic.color.text.inverse}"
+            },
+            "border": {
+              "$type": "border",
+              "$value": {
+                "color": "{semantic.color.action.primary}",
+                "width": "{primitive.dimension.borderWidth.thin}",
+                "style": "solid"
+              }
+            },
+            "radius": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.radius.md}"
+            },
+            "paddingX": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.space.4}"
+            },
+            "paddingY": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.space.2}"
+            }
+          },
+          "secondary": {
+            "background": {
+              "$type": "color",
+              "$value": "{semantic.color.surface.default}"
+            },
+            "backgroundHover": {
+              "$type": "color",
+              "$value": "{semantic.color.surface.raised}"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "{semantic.color.text.primary}"
+            },
+            "border": {
+              "$type": "border",
+              "$value": {
+                "color": "{semantic.color.border.strong}",
+                "width": "{primitive.dimension.borderWidth.thin}",
+                "style": "solid"
+              }
+            },
+            "radius": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.radius.md}"
+            },
+            "paddingX": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.space.4}"
+            },
+            "paddingY": {
+              "$type": "dimension",
+              "$value": "{primitive.dimension.space.2}"
+            }
+          }
+        },
+        "input": {
+          "background": {
+            "$type": "color",
+            "$value": "{semantic.color.surface.default}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{semantic.color.text.primary}"
+          },
+          "placeholder": {
+            "$type": "color",
+            "$value": "{semantic.color.text.muted}"
+          },
+          "border": {
+            "$type": "border",
+            "$value": {
+              "color": "{semantic.color.border.subtle}",
+              "width": "{primitive.dimension.borderWidth.thin}",
+              "style": "solid"
+            }
+          },
+          "borderFocus": {
+            "$type": "color",
+            "$value": "{semantic.color.action.primary}"
+          },
+          "borderError": {
+            "$type": "color",
+            "$value": "{semantic.color.status.error}"
+          },
+          "radius": {
+            "$type": "dimension",
+            "$value": "{primitive.dimension.radius.sm}"
+          },
+          "paddingX": {
+            "$type": "dimension",
+            "$value": "{primitive.dimension.space.3}"
+          },
+          "paddingY": {
+            "$type": "dimension",
+            "$value": "{primitive.dimension.space.2}"
+          }
+        },
+        "card": {
+          "background": {
+            "$type": "color",
+            "$value": "{semantic.color.surface.raised}"
+          },
+          "border": {
+            "$type": "border",
+            "$value": {
+              "color": "{semantic.color.border.subtle}",
+              "width": "{primitive.dimension.borderWidth.thin}",
+              "style": "solid"
+            }
+          },
+          "radius": {
+            "$type": "dimension",
+            "$value": "{primitive.dimension.radius.lg}"
+          },
+          "padding": {
+            "$type": "dimension",
+            "$value": "{primitive.dimension.space.6}"
+          },
+          "shadow": {
+            "$type": "shadow",
+            "$value": {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.05,
+                  0.05,
+                  0.04
+                ],
+                "alpha": 0.18
+              },
+              "offsetX": {
+                "value": 0,
+                "unit": "px"
+              },
+              "offsetY": {
+                "value": 2,
+                "unit": "px"
+              },
+              "blur": {
+                "value": 10,
+                "unit": "px"
+              },
+              "spread": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          }
+        },
+        "nav": {
+          "background": {
+            "$type": "color",
+            "$value": "{semantic.color.surface.default}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{semantic.color.text.muted}"
+          },
+          "activeText": {
+            "$type": "color",
+            "$value": "{semantic.color.text.primary}"
+          }
+        }
+      },
+      "seed": {
+        "accentHex": "#B64E32",
+        "surfaceHex": "#F1EDE4",
+        "textHex": "#222821",
+        "headingFont": "fraunces",
+        "bodyFont": "systemSans",
+        "headingWeight": 500,
+        "scale": 1.25,
+        "radius": 4,
+        "spacing": 24
+      }
+    },
+    "ruleIds": [
+      "brandrule_27147e05-7165-453e-a12f-a02d62ce2e8f",
+      "brandrule_ae1ff375-50eb-4cf3-b030-d2db812eeca4",
+      "brandrule_86162292-1f71-46b0-9f51-a7aa0214e5f6"
+    ],
+    "assetIds": [
+      "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753"
+    ],
+    "approval": "approval_a67ebc09-a90d-4691-ac05-63058b59fd64",
+    "supersedes": null
+  },
+  "rules": [
+    {
+      "id": "brandrule_27147e05-7165-453e-a12f-a02d62ce2e8f",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.657Z",
+      "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+      "description": "Never place the primary mark over a busy photograph without a solid-color safe area behind it.",
+      "severity": "mandatory",
+      "appliesTo": [
+        "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753"
+      ]
+    },
+    {
+      "id": "brandrule_ae1ff375-50eb-4cf3-b030-d2db812eeca4",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.657Z",
+      "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+      "description": "Prefer the editorial type scale’s heading.1 size for hero headlines.",
+      "severity": "recommended",
+      "appliesTo": [
+        "semantic.typography.heading.1"
+      ]
+    },
+    {
+      "id": "brandrule_86162292-1f71-46b0-9f51-a7aa0214e5f6",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.657Z",
+      "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+      "description": "Default to the light theme for in-product and web surfaces unless the deliverable is an out-of-home or dark-environment placement.",
+      "severity": "preference",
+      "appliesTo": [
+        "semantic.color.surface.default"
+      ]
+    }
+  ],
+  "logo": {
+    "id": "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:58:30.657Z",
+    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "name": "Primary mark",
+    "kind": "logo",
+    "fileRef": "packages/campaign-fixture/assets/nordlight-mark.svg",
+    "tags": [
+      "logo",
+      "primary"
+    ]
+  },
+  "paidSocialSystem": {
+    "id": "applicationsystem_33254896-eb98-4739-9561-6828c0db032a",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:58:30.657Z",
+    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "brandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+    "name": "Paid Social",
+    "tokenOverrides": [],
+    "ruleExceptions": [
+      {
+        "ruleId": "brandrule_ae1ff375-50eb-4cf3-b030-d2db812eeca4",
+        "reason": "Instagram and LinkedIn feed creative wraps a heading.1-sized headline to three lines on mobile; using heading.2 instead to keep it to two."
+      }
+    ]
+  },
+  "project": {
+    "id": "project_e69c2997-f4fa-4c8e-844c-07f60cf2c9a5",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:58:30.657Z",
+    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "name": "Q1 Monitoring Launch",
+    "campaignIds": [
+      "campaign_412a9676-6800-4cee-a104-1cd961610914"
+    ]
+  },
+  "campaign": {
+    "id": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:58:30.657Z",
+    "projectId": "project_e69c2997-f4fa-4c8e-844c-07f60cf2c9a5",
+    "brandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+    "applicationSystemId": null,
+    "name": "Flagship Monitoring Launch",
+    "brief": "Introduce Nordlight’s new always-on infrastructure monitoring line to platform engineering teams at mid-size companies.",
+    "deliverableIds": [
+      "deliverable_3a8bdcdb-44a5-4075-bf38-14cdba039794",
+      "deliverable_0dc3122a-e63b-4766-b6bc-628d447c4c8e",
+      "deliverable_c375c927-03f1-491d-830e-331ce0e3ea37",
+      "deliverable_6a89ddde-1b71-47b1-bb94-53aa83545c1c"
+    ]
+  },
+  "deliverables": [
+    {
+      "id": "deliverable_3a8bdcdb-44a5-4075-bf38-14cdba039794",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.657Z",
+      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "channel": "landing-page",
+      "name": "Launch landing page",
+      "dependsOn": [
+        {
+          "type": "token",
+          "path": "semantic.color.surface.default"
+        },
+        {
+          "type": "token",
+          "path": "semantic.color.action.primary"
+        },
+        {
+          "type": "token",
+          "path": "semantic.typography.heading.1"
+        },
+        {
+          "type": "asset",
+          "id": "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753"
+        }
+      ],
+      "revisionIds": [
+        "deliverablerevision_7ae29d9b-1f49-4462-a0d6-9c643c147d52"
+      ],
+      "currentRevisionId": "deliverablerevision_7ae29d9b-1f49-4462-a0d6-9c643c147d52"
+    },
+    {
+      "id": "deliverable_0dc3122a-e63b-4766-b6bc-628d447c4c8e",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.660Z",
+      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "channel": "social",
+      "name": "Organic social announcement graphic",
+      "dependsOn": [
+        {
+          "type": "token",
+          "path": "semantic.color.surface.default"
+        },
+        {
+          "type": "token",
+          "path": "semantic.color.action.primary"
+        },
+        {
+          "type": "token",
+          "path": "semantic.typography.heading.2"
+        }
+      ],
+      "revisionIds": [
+        "deliverablerevision_29e00774-bd8a-42e2-b0c8-9af38929d31f"
+      ],
+      "currentRevisionId": "deliverablerevision_29e00774-bd8a-42e2-b0c8-9af38929d31f"
+    },
+    {
+      "id": "deliverable_c375c927-03f1-491d-830e-331ce0e3ea37",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.660Z",
+      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "channel": "display-ad",
+      "name": "Programmatic display ad (300x250)",
+      "dependsOn": [
+        {
+          "type": "token",
+          "path": "semantic.color.action.primary"
+        },
+        {
+          "type": "token",
+          "path": "semantic.typography.heading.2"
+        }
+      ],
+      "revisionIds": [
+        "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16"
+      ],
+      "currentRevisionId": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16"
+    },
+    {
+      "id": "deliverable_6a89ddde-1b71-47b1-bb94-53aa83545c1c",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.661Z",
+      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "channel": "email",
+      "name": "Launch announcement email",
+      "dependsOn": [
+        {
+          "type": "token",
+          "path": "semantic.color.surface.default"
+        },
+        {
+          "type": "token",
+          "path": "semantic.color.action.primary"
+        },
+        {
+          "type": "token",
+          "path": "semantic.typography.body.default"
+        }
+      ],
+      "revisionIds": [
+        "deliverablerevision_7cf82b28-3196-43b9-a803-e84df6087cf9"
+      ],
+      "currentRevisionId": "deliverablerevision_7cf82b28-3196-43b9-a803-e84df6087cf9"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "deliverablerevision_7ae29d9b-1f49-4462-a0d6-9c643c147d52",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.660Z",
+      "deliverableId": "deliverable_3a8bdcdb-44a5-4075-bf38-14cdba039794",
+      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "revisionNumber": 1,
+      "status": "approved",
+      "content": {
+        "html": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Nordlight Systems — Launch</title></head>\n<body style=\"margin:0;background:#ffffff;color:#1a1a19;font-family:Arial, Helvetica, sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0rem;\">\n  <main style=\"max-width:720px;margin:0 auto;padding:64px 24px;\">\n    <img src=\"packages/campaign-fixture/assets/nordlight-mark.svg\" alt=\"Nordlight Systems mark\" width=\"160\" height=\"40\" />\n    <h1 style=\"font-family:Fraunces, Georgia, serif;font-size:48.8px;font-weight:500;line-height:1.1;letter-spacing:-0.02rem;margin:32px 0 16px;color:#1a1a19;\">Infrastructure that stays boring on purpose.</h1>\n    <p style=\"color:#626160;\">reliability · transparency · operator-first</p>\n    <a href=\"#\" style=\"display:inline-block;margin-top:24px;padding:12px 24px;background:#b64e32;color:#ffffff;text-decoration:none;border-radius:6px;\">Get started</a>\n  </main>\n</body>\n</html>\n"
+      },
+      "overrideIds": [],
+      "approval": "approval_f5f0b0c8-f8f2-4447-bedd-6ddd772cdde1",
+      "supersedes": null
+    },
+    {
+      "id": "deliverablerevision_29e00774-bd8a-42e2-b0c8-9af38929d31f",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.660Z",
+      "deliverableId": "deliverable_0dc3122a-e63b-4766-b6bc-628d447c4c8e",
+      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "revisionNumber": 1,
+      "status": "approved",
+      "content": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 1080\" width=\"1080\" height=\"1080\">\n  <rect width=\"1080\" height=\"1080\" fill=\"#ffffff\" />\n  <rect x=\"0\" y=\"0\" width=\"1080\" height=\"16\" fill=\"#b64e32\" />\n  <text x=\"80\" y=\"520\" font-family=\"Fraunces, Georgia, serif\" font-size=\"64\" font-weight=\"500\" fill=\"#1a1a19\">Infrastructure that stays boring on purpose.</text>\n  <text x=\"80\" y=\"600\" font-family=\"Fraunces, Georgia, serif\" font-size=\"28\" fill=\"#b64e32\">Nordlight Systems</text>\n</svg>\n"
+      },
+      "overrideIds": [],
+      "approval": "approval_0d70b9a9-63bd-48c0-bd92-2fe40077865a",
+      "supersedes": null
+    },
+    {
+      "id": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.661Z",
+      "deliverableId": "deliverable_c375c927-03f1-491d-830e-331ce0e3ea37",
+      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "revisionNumber": 1,
+      "status": "approved",
+      "content": {
+        "html": "<!doctype html>\n<html><head><meta charset=\"utf-8\"></head>\n<body style=\"margin:0;width:300px;height:250px;overflow:hidden;background:#0a0a0a;font-family:Fraunces, Georgia, serif;font-size:31.3px;font-weight:500;line-height:1.1;letter-spacing:0rem;\">\n  <div style=\"padding:20px;color:#f5f5f5;\">\n    <p style=\"margin:0 0 12px;\">Infrastructure that stays boring on purpose.</p>\n    <a href=\"#\" style=\"display:inline-block;padding:8px 16px;background:#b64e32;color:#0a0a0a;text-decoration:none;border-radius:4px;font-size:14px;\">Learn more</a>\n  </div>\n</body></html>\n"
+      },
+      "overrideIds": [
+        "override_bce27a80-52b7-4894-b707-f608e0a72a35",
+        "override_70756a7c-b020-4e06-ad9c-cb83f000a587"
+      ],
+      "approval": "approval_eb19cbe9-5cc5-4256-ad5b-3815ba0d46c9",
+      "supersedes": null
+    },
+    {
+      "id": "deliverablerevision_7cf82b28-3196-43b9-a803-e84df6087cf9",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.662Z",
+      "deliverableId": "deliverable_6a89ddde-1b71-47b1-bb94-53aa83545c1c",
+      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "revisionNumber": 1,
+      "status": "approved",
+      "content": {
+        "html": "<!doctype html>\n<html><body style=\"margin:0;background:#ffffff;\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\">\n<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-family:Arial, Helvetica, sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0rem;\">\n<tr><td style=\"padding:32px 24px;color:#1a1a19;\">\n<p>Infrastructure that stays boring on purpose.</p>\n<p style=\"color:#626160;\">reliability · transparency · operator-first</p>\n<a href=\"#\" style=\"color:#b64e32;\">Read the announcement &rarr;</a>\n</td></tr>\n</table>\n</td></tr></table>\n</body></html>\n"
+      },
+      "overrideIds": [],
+      "approval": "approval_6acf7dfe-8780-4935-bab7-0cf676536061",
+      "supersedes": null
+    }
+  ],
+  "overrides": [
+    {
+      "id": "override_bce27a80-52b7-4894-b707-f608e0a72a35",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.661Z",
+      "deliverableRevisionId": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16",
+      "target": {
+        "type": "token",
+        "path": "semantic.color.surface.default"
+      },
+      "overrideValue": "#0a0a0a",
+      "reason": "Needs a near-black background to read against the ad network’s product-screenshot template; the brand’s default light surface washed out next to it."
+    },
+    {
+      "id": "override_70756a7c-b020-4e06-ad9c-cb83f000a587",
+      "schemaVersion": "0.1.0",
+      "createdAt": "2026-12-11T04:58:30.661Z",
+      "deliverableRevisionId": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16",
+      "target": {
+        "type": "token",
+        "path": "semantic.color.text.primary"
+      },
+      "overrideValue": "#f5f5f5",
+      "reason": "Follows from the background override above — the default text color doesn’t have enough contrast against the near-black background, so it’s overridden too rather than left to fail a contrast check."
+    }
+  ]
+}

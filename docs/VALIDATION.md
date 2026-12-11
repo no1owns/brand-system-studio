@@ -56,6 +56,21 @@ Built a module in a local `itspatmorgan/design-studio` v0.6.1 checkout using the
 
 **Finding — declaring `sourceFiles()` broke two upstream tests.** The first draft of `build.ts` declared `sourceFiles()` (to expose `data/brand.json` through the Documentation module's generic editor). That broke `src/platform/node/lib/source-permissions.test.js` (a documentation-sources allowlist test hardcodes an exact file list for this repo) and `src/platform/node/lib/reference-links.test.js` (a glob-pattern test hardcodes `/platform/modules/${id}/*.md` for *every* enabled module). The second one is a genuine upstream test gap, not something our module got wrong: a team-root module (`src/modules/<id>/`) correctly produces a `/modules/${id}/*.md` glob (as opposed to a supplied module's `/platform/modules/${id}/*.md`), and the real `globs()` output reflects that correctly — the test's hardcoded expectation simply never accounted for a team module existing, likely because the starter ships with zero team modules by default and nobody had added one to this exact test run before. Fix applied on our side: removed `sourceFiles()` (not needed for this module's actual design — it edits its data through its own page and server route, not the generic source editor), which resolved the first failure. The second (`reference-links.test.js`) is **left unfixed**, per "keep upstream core untouched where possible" — it is an upstream test fragility, surfaced for the first time by adding any team module at all, not a defect in this module or in our usage of the documented contract. After the `sourceFiles()` removal, the suite is 412/413, with the one failure fully explained and attributable to upstream, not silently passed over.
 
-## Step F–H
+## Step F: fictional brand and campaign
+
+Built `packages/campaign-fixture/`: a fictional B2B brand ("Nordlight Systems," invented for this check — no real brand or client involved) and one launch campaign with four deliverables (landing page, organic social graphic, programmatic display ad, email), on top of `token-engine` and `brand-model`.
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (run from `packages/campaign-fixture/`) | **6 tests, 6 pass, 0 fail.** |
+| `node scripts/generate.mjs` | Wrote `fixtures/output/{landing-page.html, social.svg, display-ad.html, email.html, campaign.json}`. |
+
+**"Shared references, not copied values" — directly tested, not just asserted in prose:** one test builds the brand, records the live resolved action color, mutates the underlying token afterward, re-renders the landing page, and asserts the new output contains the new color and no longer contains the old one. Another confirms the display ad's two recorded `IntentionalOverride`s are both present in its rendered HTML and genuinely different from the brand's unmodified defaults (not a coincidental match).
+
+**Visual check, not just code inspection:** rendered `landing-page.html` and `display-ad.html` in a real headless browser (Playwright, against the actual Design Studio checkout's installed Playwright + the environment's pinned Chromium) and sent screenshots directly to the user. The display ad correctly shows its near-black override background with light text; the landing page shows the brand's light theme, the resolved heading typography (Fraunces), and the logo.
+
+**One fixed issue, logged for Step H:** the landing page's rendered HTML initially referenced the logo by its canonical repo-relative path (correct for the stored `Asset.fileRef`, but unresolvable when the HTML is opened directly from disk). `generate.mjs` now copies the asset alongside its preview output and rewrites that one reference *in the preview copy only*, with an explicit comment that this is a preview convenience, not what a real export adapter does — Step H's actual export package needs to solve this properly (asset copying/rewriting), not paper over it with a one-off script hack.
+
+## Step G–H
 
 Not yet run — pending.

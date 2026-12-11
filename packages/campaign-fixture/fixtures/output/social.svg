@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <rect width="1080" height="1080" fill="#ffffff" />
+  <rect x="0" y="0" width="1080" height="16" fill="#b64e32" />
+  <text x="80" y="520" font-family="Fraunces, Georgia, serif" font-size="64" font-weight="500" fill="#1a1a19">Infrastructure that stays boring on purpose.</text>
+  <text x="80" y="600" font-family="Fraunces, Georgia, serif" font-size="28" fill="#b64e32">Nordlight Systems</text>
+</svg>
