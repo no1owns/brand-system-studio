@@ -25,3 +25,9 @@ Rationale: `docs/phase-0.md`'s stop conditions reserve owner check-ins for thing
 Decision: extract the token engine as a new MIT-licensed package carrying the ForgeHQ attribution notice forward; do not alter Design Studio's own MIT notice, since the plan does not modify Design Studio's licensed files directly (the Brand Foundation module in Step E is new code in a team-owned path, not an edit to platform-owned files).
 
 Rationale: both source repositories are MIT; combining MIT-licensed code with preserved notices needs no separate clearance. This is a license-compatible choice, not a license decision requiring the owner's sign-off under `AGENTS.md`'s "ask only at irreversible or scope-changing decisions."
+
+## D5: split `state/store.js` at extraction
+
+Decision: extract only the framework-free parts of ForgeHQ's `src/state/store.js` (the `reducer` undo/redo state machine and its helpers) into `packages/token-engine/src/state/historyReducer.js`. Leave out `useProjectStore` (the React hook) and its `localStorage` persistence.
+
+Rationale: `reducer` itself has no React or DOM dependency — only `useProjectStore`'s `useReducer`/`useEffect`/`useRef` wrapping and `loadInitial`'s `localStorage` calls do. Carrying the whole file forward would reintroduce a React dependency into a package whose explicit purpose is to be usable independent of any workspace UI. The existing `store.test.mjs` already tested `reducer` directly (not the hook), so this split required no test rewrites beyond one import path.

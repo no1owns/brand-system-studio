@@ -18,7 +18,15 @@ Environment: `/opt/node24/bin/node` (v24.22.3) on `PATH`, with `pnpm` resolved t
 
 ## Step C: token engine extraction
 
-Not yet run — pending.
+Extracted `no1owns/ForgeHQ`'s `projects/brand-system-studio/source/src/{tokens,export}` verbatim, plus the framework-free parts of `src/state/store.js` (see `docs/DECISIONS.md` D5), into `packages/token-engine/` in this repo, along with the full existing `tests/*.test.mjs` suite (one import path updated to match the new file layout — see `packages/token-engine/NOTICE.md`).
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (run from `packages/token-engine/`, plain Node, no toolchain pin needed — this package has no `engines` requirement) | **96 tests, 96 pass, 0 fail**, 235ms. Exact match to the pre-extraction count. |
+
+**DTCG structural check:** generated a sample export (`exportThemeTokens(buildSystem(SEED_PRESETS.editorial), 'light')`) and inspected its shape directly: group-level `$type` inheritance, `$value` on every token, and the extended `color` value object (`colorSpace`, `components`, `alpha`, `hex`) match the published DTCG token structure. This was a direct-inspection check, not a run through an external DTCG consumer (Figma, Tokens Studio) or an automated schema validator — so, per this repo's `AGENTS.md` guardrail against claiming unverified integrations, the result is recorded as **"structurally DTCG-shaped; Figma/Tokens Studio compatibility not verified,"** not as confirmed tool interoperability.
+
+**Not carried forward:** `useProjectStore` (React hook) and its `localStorage` persistence, and the UI components (`TokenStyleSheet.jsx`, `ExportDialog.jsx`) — intentionally left out of the canonical engine package; see `docs/DECISIONS.md` D5.
 
 ## Step D–H
 
