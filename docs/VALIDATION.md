@@ -1,0 +1,25 @@
+# Validation
+
+Actual commands run and their actual results. A step not listed here was not run, and nothing below is claimed without having been executed in this environment.
+
+## Step B: Design Studio (v0.6.1) reference baseline
+
+Environment: `/opt/node24/bin/node` (v24.22.3) on `PATH`, with `pnpm` resolved to v12.0.0 via `corepack enable pnpm` (see `docs/WORKLOG.md` Step A toolchain note). Working tree: a clean shallow clone of `itspatmorgan/design-studio` at tag `v0.6.1` / commit `c4141684cb8284d28e727d552ae6f31b31b38b52`.
+
+| Command | Result |
+| --- | --- |
+| `pnpm install` | Succeeded. Resolved and installed the full workspace (React 19.3, Vite 8.3.1, TypeScript 6.0.3, Tailwind 4, Biome, Playwright 1.62.1, Excalidraw patch, etc.) in 3s, no errors. |
+| `pnpm check` (`check-modules.js` + `check-scope.js --worktree`) | Passed. Output: `[modules] 11 module(s) (canvas, contributors, diagrams, dialkit, document, documentation, onboarding, prototypes, systems, text, view), 6 of them file types, and 2 design system(s) (marketing, product), all well formed`. |
+| `pnpm typecheck` (`typecheck.js`) | Passed, no output (clean). |
+| `pnpm test` (`node src/platform/node/check/test.js`) | Passed: **413 tests, 413 pass, 0 fail, 0 cancelled, 0 skipped**, 16.2s. |
+| `pnpm build` (manifest build + `check-modules.js` + `check-scope.js --worktree` + `typecheck` + `vite build`) | Succeeded, built in 6.72s. One advisory only (not an error): several chunks exceed Vite's 500 kB minified-size warning threshold (largest is a locale/theme chunk at ~1.8 MB minified / ~745 kB gzip) — a code-splitting suggestion, not a build failure. |
+
+**Conclusion:** the documented upstream baseline is fully reproducible in this environment once the Node 24 / pnpm 12 toolchain is in place. No upstream modification was needed to get a clean install/check/typecheck/test/build cycle. This baseline will be re-run after Step E adds the Brand Foundation module, to confirm the addition doesn't regress it.
+
+## Step C: token engine extraction
+
+Not yet run — pending.
+
+## Step D–H
+
+Not yet run — pending.
