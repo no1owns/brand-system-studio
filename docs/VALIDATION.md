@@ -38,6 +38,24 @@ Built `packages/brand-model/`: versioned schemas, stable ids, and an immutabilit
 
 The lifecycle tests directly verify the "approved revisions are immutable" guarantee: `tests/lifecycle.test.mjs` takes a byte-for-byte snapshot of an approved `brandversion`/`deliverablerevision` before calling `reviseBrandVersion`/`reviseDeliverableRevision`, then asserts the original is unchanged and the new object is a distinct, unapproved successor linked by `supersedes`. A three-revision chain test confirms every earlier approved revision stays addressable and untouched after two further rounds of revise/approve.
 
-## Step E–H
+## Step E: Brand Foundation workspace module
+
+Built a module in a local `itspatmorgan/design-studio` v0.6.1 checkout using the documented extension mechanism (`pnpm studio create-module`), wired to this repo's own `packages/brand-model`. Snapshot kept at `experiments/design-studio-brand-foundation-module/` (see its `NOTE.md`).
+
+| Command | Result |
+| --- | --- |
+| `pnpm join --yes` | Required before `create-module` would run — a brand-new personal-mode studio has `admins: []`, and the CLI refuses shared config changes without a registered contributor. Not documented as a prerequisite in `modules.md`'s own command list, but straightforward once the error message pointed at it. |
+| `pnpm studio create-module brand-foundation --yes` | Scaffolded `module.ts`, `app.tsx`, `README.md`, `skills/use-brand-foundation/SKILL.md`, and registered it in `studio.config.json`, as documented. |
+| `pnpm check` (module added, `build.ts`/`server.ts`/`contribution.ts` written, data wired) | **Passed** — `12 module(s) ... all well formed`, after one real failure (below) was fixed by removing an unnecessary `sourceFiles()` declaration. |
+| `pnpm typecheck` | Passed, clean. |
+| `pnpm build` | Succeeded, 7.43s, same single benign chunk-size advisory as the Step B baseline. |
+| `pnpm test` (full suite, module enabled) | **412/413 pass.** The one failure is a pre-existing upstream test gap, not a bug introduced here — see "Finding" below. |
+| Live browser check (Playwright against `pnpm dev`) | Loaded `/brand-foundation`: page renders the canonical brand's name, tagline, voice, and messaging pillars read via `contribution()`/`useManifest()` — not module-local state. Clicked "Approve this version"; the server route ran the brand-model's `approveBrandVersion` and the page updated to show status `approved`. Confirmed on disk: `data/brand.json`'s `version.status` is `approved` with a real `approval` id. |
+| `pnpm studio disable brand-foundation --yes`, then `pnpm check` | Module turned off; `data/brand.json` (still `approved`) untouched; `pnpm check` still passes with it disabled — the platform's "off never breaks the studio" and "content survives" guarantees held in this concrete case. |
+| `pnpm studio enable brand-foundation --yes`, then a fresh Playwright load of `/brand-foundation` | Module re-enabled; the page loaded showing the same approved data — not just a file-presence check, an actual re-render in the browser. |
+
+**Finding — declaring `sourceFiles()` broke two upstream tests.** The first draft of `build.ts` declared `sourceFiles()` (to expose `data/brand.json` through the Documentation module's generic editor). That broke `src/platform/node/lib/source-permissions.test.js` (a documentation-sources allowlist test hardcodes an exact file list for this repo) and `src/platform/node/lib/reference-links.test.js` (a glob-pattern test hardcodes `/platform/modules/${id}/*.md` for *every* enabled module). The second one is a genuine upstream test gap, not something our module got wrong: a team-root module (`src/modules/<id>/`) correctly produces a `/modules/${id}/*.md` glob (as opposed to a supplied module's `/platform/modules/${id}/*.md`), and the real `globs()` output reflects that correctly — the test's hardcoded expectation simply never accounted for a team module existing, likely because the starter ships with zero team modules by default and nobody had added one to this exact test run before. Fix applied on our side: removed `sourceFiles()` (not needed for this module's actual design — it edits its data through its own page and server route, not the generic source editor), which resolved the first failure. The second (`reference-links.test.js`) is **left unfixed**, per "keep upstream core untouched where possible" — it is an upstream test fragility, surfaced for the first time by adding any team module at all, not a defect in this module or in our usage of the documented contract. After the `sourceFiles()` removal, the suite is 412/413, with the one failure fully explained and attributable to upstream, not silently passed over.
+
+## Step F–H
 
 Not yet run — pending.

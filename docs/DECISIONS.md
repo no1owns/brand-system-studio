@@ -31,3 +31,15 @@ Rationale: both source repositories are MIT; combining MIT-licensed code with pr
 Decision: extract only the framework-free parts of ForgeHQ's `src/state/store.js` (the `reducer` undo/redo state machine and its helpers) into `packages/token-engine/src/state/historyReducer.js`. Leave out `useProjectStore` (the React hook) and its `localStorage` persistence.
 
 Rationale: `reducer` itself has no React or DOM dependency — only `useProjectStore`'s `useReducer`/`useEffect`/`useRef` wrapping and `loadInitial`'s `localStorage` calls do. Carrying the whole file forward would reintroduce a React dependency into a package whose explicit purpose is to be usable independent of any workspace UI. The existing `store.test.mjs` already tested `reducer` directly (not the hook), so this split required no test rewrites beyond one import path.
+
+## D6: vendor `brand-model` into the Design Studio module rather than installing it
+
+Decision: for the Step E Brand Foundation module, copy `packages/brand-model/src/*.js` into `src/modules/brand-foundation/node/brand-model/` inside the Design Studio checkout, rather than depending on it as an installed package.
+
+Rationale: `itspatmorgan/design-studio` and `no1owns/brand-system-studio` are separate, unrelated Git repositories; there is no npm registry publish step in Phase 0's scope, and no monorepo/workspace link is possible across two independently-cloned repos without additional tooling that wasn't asked for. This is explicitly flagged (in `node/brand-model/PROVENANCE.md` and here) as a Phase 0 shortcut, not a solved problem — a real deployment would need the canonical model published as an installable package so a module can depend on it without copying source. This limitation is carried into `docs/HANDOFF.md` as a concrete requirement for whichever option (A/B/C) is chosen.
+
+## D7: do not patch Design Studio's own test suite
+
+Decision: after finding that adding any team module breaks `src/platform/node/lib/reference-links.test.js` (it hardcodes a glob-pattern expectation that assumes zero team modules exist), leave that test as-is rather than editing it.
+
+Rationale: `AGENTS.md`'s "keep upstream core untouched where possible" and the broader guardrail against unauthorized modification of the reference platform's own code. The failure is fully diagnosed and attributable to the test's own hardcoded assumption (confirmed by comparing actual vs. expected output — the production glob-generation code is correct for a mixed supplied/team module set); it does not indicate a defect in our module or in how we used the documented contract. Recorded honestly in `docs/VALIDATION.md` as 412/413 passing, not reported as "all tests pass."
