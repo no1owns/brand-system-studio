@@ -1,0 +1,14 @@
+{
+  "name": "@brand-system-studio/campaign-fixture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Phase 0, Step F: a fictional brand and one four-deliverable campaign, built on token-engine and brand-model, used again by Step G's change-impact demo and Step H's portability export.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

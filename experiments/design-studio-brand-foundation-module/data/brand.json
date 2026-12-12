@@ -1,0 +1,42 @@
+{
+  "brand": {
+    "id": "brand_4f20c05d-32fe-482f-84d4-b4f2d6da0dc7",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:46:29.550Z",
+    "name": "Nordlight Systems",
+    "versionIds": [
+      "brandversion_a9bd6266-4fe5-4f46-bdbd-c3cdc05b6950"
+    ],
+    "currentVersionId": "brandversion_a9bd6266-4fe5-4f46-bdbd-c3cdc05b6950"
+  },
+  "version": {
+    "id": "brandversion_a9bd6266-4fe5-4f46-bdbd-c3cdc05b6950",
+    "schemaVersion": "0.1.0",
+    "createdAt": "2026-12-11T04:46:29.550Z",
+    "brandId": "brand_4f20c05d-32fe-482f-84d4-b4f2d6da0dc7",
+    "versionNumber": 1,
+    "status": "approved",
+    "identity": {
+      "name": "Nordlight Systems",
+      "tagline": "Infrastructure that stays boring on purpose.",
+      "voice": "plain, confident, low-hype",
+      "messagingPillars": [
+        "reliability",
+        "transparency",
+        "operator-first"
+      ]
+    },
+    "tokens": {
+      "primitive": {},
+      "semanticByTheme": {
+        "light": {},
+        "dark": {}
+      },
+      "component": {}
+    },
+    "ruleIds": [],
+    "assetIds": [],
+    "approval": "approval_144f2190-6082-4c38-9ff4-cf8fb233a5f7",
+    "supersedes": null
+  }
+}

@@ -23,4 +23,13 @@
 Ask owner before upstream history migration requiring destructive Git operations, new paid service, real client assets, public deployment, merge to main, license decision or material scope change. If local execution unavailable, report it and hand off exact commands; do not mark tests passed.
 
 ## Status
-Documentation only. Runtime feasibility not yet demonstrated.
+Runtime feasibility demonstrated. All eight sequence steps implemented and tested on
+branch `phase-0/feasibility-poc` (not merged to `main`, per the stop conditions above):
+`packages/token-engine`, `packages/brand-model`, `packages/campaign-fixture`,
+`packages/change-impact`, `packages/portability`, plus the Brand Foundation module
+snapshot in `experiments/design-studio-brand-foundation-module/`. 130 tests passing
+across these packages (96 + 18 + 6 + 5 + 5); see `docs/VALIDATION.md` for full,
+real command output per step, `docs/DECISIONS.md` for implementation decisions and
+their rationale, and `docs/HANDOFF.md` for findings, the acceptance-checklist
+self-check, and the Option A/B/C recommendation. No deployment, no merge to `main`,
+no changes to ForgeHQ — all guardrails held throughout.

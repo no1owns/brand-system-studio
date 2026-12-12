@@ -1,0 +1,29 @@
+[
+  {
+    "id": "brandrule_8b9439da-090b-46e1-975e-e8ca70b0736b",
+    "description": "Never place the primary mark over a busy photograph without a solid-color safe area behind it.",
+    "severity": "mandatory",
+    "appliesTo": [
+      "asset_0c3ab299-1c33-42b1-bec3-ce7a91450857"
+    ],
+    "schemaVersion": "0.1.0"
+  },
+  {
+    "id": "brandrule_cb1ed7c3-0056-4b12-95ae-df33afa13c4c",
+    "description": "Prefer the editorial type scale’s heading.1 size for hero headlines.",
+    "severity": "recommended",
+    "appliesTo": [
+      "semantic.typography.heading.1"
+    ],
+    "schemaVersion": "0.1.0"
+  },
+  {
+    "id": "brandrule_2fec1fcc-f49a-4160-a85b-043a6f5bd2e9",
+    "description": "Default to the light theme for in-product and web surfaces unless the deliverable is an out-of-home or dark-environment placement.",
+    "severity": "preference",
+    "appliesTo": [
+      "semantic.color.surface.default"
+    ],
+    "schemaVersion": "0.1.0"
+  }
+]

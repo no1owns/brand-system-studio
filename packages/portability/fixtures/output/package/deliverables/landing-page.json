@@ -1,0 +1,35 @@
+{
+  "kind": "editable-source",
+  "deliverable": {
+    "id": "deliverable_66a495bd-980c-4723-bcd5-739f5da02872",
+    "channel": "landing-page",
+    "name": "Launch landing page",
+    "dependsOn": [
+      {
+        "type": "token",
+        "path": "semantic.color.surface.default"
+      },
+      {
+        "type": "token",
+        "path": "semantic.color.action.primary"
+      },
+      {
+        "type": "token",
+        "path": "semantic.typography.heading.1"
+      },
+      {
+        "type": "asset",
+        "id": "asset_0c3ab299-1c33-42b1-bec3-ce7a91450857"
+      }
+    ],
+    "currentRevisionId": "deliverablerevision_548d8f24-2c2c-4823-9264-b91d4398be06"
+  },
+  "currentRevision": {
+    "id": "deliverablerevision_548d8f24-2c2c-4823-9264-b91d4398be06",
+    "status": "approved",
+    "basedOnBrandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
+    "createdAt": "2026-12-11T05:09:32.481Z",
+    "overrideIds": []
+  },
+  "intentionalOverrides": []
+}

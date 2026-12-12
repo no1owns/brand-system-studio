@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T05:09:32.491Z",
+  "brand": {
+    "id": "brand_77538720-0bf6-4a77-8b74-a0ea07854f04",
+    "name": "Nordlight Systems",
+    "currentVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
+    "versionSchemaVersion": "0.1.0"
+  },
+  "dependencyVersions": {
+    "brand-model schemaVersion": "0.1.0",
+    "token-engine package": "0.1.0",
+    "campaign-fixture package": "0.1.0",
+    "portability package": "0.1.0"
+  },
+  "productionReady": false,
+  "productionReadyNote": "Nothing in this package has been validated for production use (no accessibility audit beyond a single contrast check in DESIGN.md-equivalent guidance, no cross-client email testing, no real brand assets). Treat every file as a feasibility artifact.",
+  "labels": {
+    "editable-source": "The canonical record itself, serialized. Round-trips back into brand-model/token-engine. This is what you would actually edit.",
+    "rendered": "Real output generated from editable source by calling the actual render adapters used in the live system — not a mockup or hand-typed markup.",
+    "preview": "A screenshot of a rendered file, for human review only. Not a deliverable, not meant to be shipped or embedded anywhere.",
+    "instructions": "Guidance for consuming this package (human- or agent-readable). Not brand data.",
+    "manifest": "This file itself — the package's own structure, machine-readable."
+  },
+  "files": [
+    {
+      "name": "manifest.json",
+      "kind": "manifest"
+    },
+    {
+      "name": "identity.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "tokens.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "tokens.css",
+      "kind": "rendered"
+    },
+    {
+      "name": "rules.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "assets-manifest.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "campaign-brief.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "deliverables/landing-page.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "deliverables/social.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "deliverables/display-ad.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "deliverables/email.json",
+      "kind": "editable-source"
+    },
+    {
+      "name": "exports/landing-page.html",
+      "kind": "rendered"
+    },
+    {
+      "name": "exports/landing-page-preview.png",
+      "kind": "preview"
+    },
+    {
+      "name": "AGENTS.md",
+      "kind": "instructions"
+    },
+    {
+      "name": "README.md",
+      "kind": "instructions"
+    }
+  ]
+}

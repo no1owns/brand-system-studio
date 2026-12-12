@@ -1,0 +1,5 @@
+This folder is a vendored copy of `packages/brand-model/src/` from `no1owns/brand-system-studio` (Phase 0, Step D), not a separate implementation. It is here, rather than imported as a published package, only because Design Studio and brand-system-studio are two separate, unrelated Git repositories and this is a local feasibility check (Phase 0, Step E) — not a production integration.
+
+This is itself a Phase 0 finding, recorded in `docs/HANDOFF.md` of `no1owns/brand-system-studio`: a real deployment would need the canonical model published as an installable package (npm, or a monorepo/workspace link) so a module can depend on it without copying source across repository boundaries. Vendoring is a reasonable stand-in for proving the *module extension mechanism* itself works with canonical, schema-validated data — it is not evidence that cross-repo packaging is solved.
+
+Do not edit these files directly; they are a snapshot. The source of truth is `packages/brand-model/src/` in `no1owns/brand-system-studio`.

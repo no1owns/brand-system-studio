@@ -1,0 +1,13 @@
+{
+  "name": "@brand-system-studio/brand-model",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Canonical brand/application-system/project/campaign/deliverable domain model: versioned schemas, stable identifiers, and an immutable-approved-revision lifecycle. Framework-free.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

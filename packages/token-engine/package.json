@@ -1,0 +1,13 @@
+{
+  "name": "@brand-system-studio/token-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Framework-free DTCG-shaped token engine (schema, resolution, validation, serialization, export, undo/redo history) extracted from no1owns/ForgeHQ for reuse independent of any workspace UI.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
