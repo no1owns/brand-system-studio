@@ -1,0 +1,19 @@
+{
+  "name": "@brand-system-studio/persistence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Phase 1A: a persistence contract and a local, file-backed implementation for canonical brand-model entities. Atomic writes, optimistic-concurrency conflict checks, schema validation/migration on read, safe relative asset paths, export/import, and partial-corruption recovery. No cloud, no auth, no arbitrary file access.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@brand-system-studio/brand-model": "^0.1.0"
+  },
+  "devDependencies": {}
+}

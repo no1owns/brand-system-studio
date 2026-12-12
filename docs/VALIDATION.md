@@ -258,3 +258,52 @@ via `Campaign.applicationSystemId`, since it includes the `display-ad` deliverab
 Both levels pass, giving the non-leak guarantee direct unit coverage (isolated from any
 fixture specifics) and direct integration coverage (against the actual brand data the rest
 of Phase 0/1A's deliverables are built on).
+
+## Persistence contract and local file-backed store (D14)
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (`packages/persistence/`) | **12 tests, 12 pass, 0 fail.** |
+| `npm install` (repo root, re-run after adding the package) | `node_modules/@brand-system-studio/persistence` symlinked automatically (no root `package.json` change needed — `workspaces: ["packages/*"]` already covers it). |
+
+**What each test actually proves, concretely, not just "a store exists":**
+- **Contract conformance:** `assertImplementsContract` passes for the real store, throws
+  `TypeError` naming the missing method(s) for a bare `{}`.
+- **Round-trip:** a real `brand-model` `Brand` entity, written then read back, is
+  `deepEqual` to the original.
+- **Validation:** a structurally invalid entity (bad id shape, bad date) is rejected by
+  `put()`, and confirmed to have written nothing (`list()` stays empty).
+- **Stale-schema rejection:** an entity stamped `schemaVersion: '0.1.0'` is rejected by
+  `put()` outright — migration is a read-time concern only, never silent on write.
+- **Conflict detection:** two writes both claiming `expectedRev: null` for the same id —
+  the second is rejected with `{ conflict: true, currentRev: 1 }`; the correct
+  `expectedRev: 1` then succeeds and advances to `rev: 2`.
+- **Atomicity:** a genuinely invalid `.tmp-*` file manually placed in a records directory
+  is never returned by `list()` — confirming the store only ever reads finalized,
+  renamed-into-place files.
+- **Migration on read:** a record manually written in the store's own on-disk envelope
+  with `schemaVersion: '0.1.0'` (simulating data from before the real D12 schema bump) is
+  returned by `get()` already migrated to the current `SCHEMA_VERSION`, with its other
+  fields untouched.
+- **Safe asset paths:** `safeAssetPath` rejects `'../../../etc/passwd'`, an absolute path,
+  and an empty string — all via `UnsafePathError`, not a silent no-op — while accepting a
+  real relative path; the store's own `putAssetFile`/`getAssetFile` round-trip real bytes
+  and reject a live traversal attempt the same way.
+- **Partial-corruption recovery:** with two valid records on disk, one is overwritten with
+  garbage bytes directly (bypassing the store API, simulating real corruption). `get()` on
+  that id reports `{ corrupted: true }`; `list()` for the same kind still returns the other
+  valid record and reports the corrupted one separately in `errors` — it does not throw and
+  does not silently drop the whole kind.
+- **Export/import round trip:** two entities exported to a directory, then imported into a
+  completely fresh store, land with matching content (`deepEqual` on the set of names).
+- **Bundle validation before any write:** an exported bundle with one entity file corrupted
+  is rejected by `importFromDirectory`, and the target store is confirmed to have received
+  *nothing* from it — not a partial import.
+
+**Root regression, full workspace, after adding this seventh package:**
+
+```
+brand-model: 22  campaign-fixture: 7  change-impact: 9  persistence: 12
+portability: 5  renderers: 5  token-engine: 96
+```
+**Total: 156/156**, via the one root command `npm test`.

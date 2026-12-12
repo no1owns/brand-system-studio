@@ -221,3 +221,51 @@ error. `campaign-fixture/tests/campaign.test.mjs` repeats the non-leak proof aga
 `campaign.applicationSystemId` is wired correctly. All pre-existing suites
 (`campaign-fixture` 6→7, `brand-model` 18→22) pass unchanged in their prior assertions.
 
+## D14: persistence — file-level atomicity + per-record optimistic concurrency, not a database
+
+Decision: `packages/persistence`'s `createLocalFileStore(root)` persists one JSON file per
+entity (`<root>/entities/<kind>/<id>.json`), each written via the write-to-temp-then-rename
+pattern for atomicity, with a `rev` counter per record checked via `put(entity, {
+expectedRev })` for conflict detection — not a single database file, not a write-ahead log,
+not file locking across processes.
+
+Rationale:
+- **One file per entity** keeps every write's atomicity question local to that one
+  `rename()` call — no risk of a crash leaving a shared index file and a data file
+  disagreeing, which a single-file-database approach would have to solve separately (e.g.
+  with its own WAL). The cost is a real one, named in the README's "Known gaps": no
+  locking across processes, so two processes writing the same store concurrently could
+  race past the logical `expectedRev` check at the filesystem level. Out of scope for
+  Phase 1A's local, single-session usage; flagged for whoever builds on this if a
+  multi-process scenario becomes real.
+- **`expectedRev`, not a timestamp or hash**, for conflict detection: a monotonic per-id
+  counter the store itself owns is simpler to reason about and test than comparing
+  wall-clock timestamps (clock skew) or content hashes (a no-op write would hash-collide
+  with itself, which isn't actually a conflict). This mirrors the same "approved revisions
+  never mutate, a would-be conflicting write is rejected rather than silently applied"
+  discipline `brand-model`'s own lifecycle already uses, just at the storage layer instead
+  of the domain layer.
+- **Migration only on read, never on write.** `put()` refuses a stale-`schemaVersion`
+  entity outright rather than silently upgrading it — a caller passing old-shaped data is
+  almost always a bug (wrong package version, a stale in-memory object), and silently
+  fixing it up would hide that. Migration only runs when reading data that was genuinely
+  written earlier, by an earlier version of this same package — tested against the real
+  `0.1.0 → 0.2.0` migration from D12, not an invented one.
+- **Export/import's atomicity is "validate everything first," not a transaction.** True
+  multi-file transactional import (so a crash mid-import rolls back cleanly) would need a
+  write-ahead log or similar — real infrastructure for a Phase 1A proof-of-concept.
+  Validating the entire bundle before writing any of it catches the common failure mode (a
+  corrupt or invalid bundle) without that infrastructure, and the gap is named explicitly
+  in the README rather than quietly assumed away.
+
+**Verified:** `packages/persistence/tests/localFileStore.test.mjs`, 12 tests: contract
+shape check; put/get/list round-trip; schema-validation rejection; stale-schemaVersion
+rejection; conflict detection (both the collision and the correct-rev success case); a
+stray `.tmp-*` file proven invisible to `list()`; migration-on-read against the real
+0.1.0→0.2.0 case; `safeAssetPath` rejecting traversal/absolute/empty paths while accepting
+a real relative one; asset file round-trip plus a live traversal-rejection call through the
+store itself; `list()` surviving one corrupted record while still returning every other
+valid one; export→import round-trip into a fresh store; and import correctly leaving a
+target store completely untouched when the bundle contains one corrupted entity. All 12
+pass. Full workspace: 156/156.
+
