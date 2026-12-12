@@ -269,3 +269,38 @@ valid one; export→import round-trip into a fresh store; and import correctly l
 target store completely untouched when the bundle contains one corrupted entity. All 12
 pass. Full workspace: 156/156.
 
+## D15: reaching the real DTCG spec via its source repo, not its docs site; fixing one bug, documenting the rest
+
+Decision: when `tr.designtokens.org` and `design-tokens.github.io` both failed DNS
+resolution again this session (confirmed via a `web-fetch` agent, same failure as Phase 0),
+instead of re-reporting the same "couldn't verify" limitation, clone the spec's own GitHub
+source repository (`design-tokens/community-group` — public, read-accessible through this
+session's git proxy with no credentials, confirmed via `add_repo`) and read the actual
+current spec markdown + JSON Schema directly from `technical-reports/format/`,
+`technical-reports/color/`, and `schemas/src/2025.10/format.json`.
+
+Of the gaps found comparing `token-engine`'s `TOKEN_TYPES` against that text, exactly one
+was fixed: the `none` keyword in a color's `components` array (previously rejected
+outright; the spec explicitly permits it as CSS Color 4's "missing component" keyword).
+Everything else found (missing `cubicBezier`/`duration`/`gradient`/`transition`/
+`strokeStyle` types; no `$ref`/`$extends`/`$root`/`$deprecated`/`$schema` support;
+blanket-not-per-colorSpace component range checking; an ambiguous-but-flagged reading of
+typography's `letterSpacing` requiredness) was documented in `docs/VALIDATION.md`, not
+fixed.
+
+Rationale for fixing exactly one: the `none`-keyword gap is a genuine **bug** — it rejects
+spec-valid data the app might legitimately need to accept (e.g. importing a real DTCG file
+using `none`), and the fix is a three-line, zero-risk change to one `check()` function with
+a direct test. Every other gap is a **missing feature** — a new token type's full
+validation+serialization story, or a second, parallel alias-resolution mechanism
+(`$ref`/JSON Pointer) alongside the existing curly-brace one — real, separable scope that
+no current fixture, deliverable, or package in this repo actually needs. Building any of
+them now, with no real consumer, is exactly the premature feature development `AGENTS.md`
+warns against. Naming each one specifically (not vaguely) in `docs/VALIDATION.md` means a
+later phase doesn't have to re-derive this comparison from scratch if one of these becomes
+genuinely needed.
+
+**Verified:** `packages/token-engine/tests/tokens.test.mjs` gained one test (97/97 passing,
+up from 96/96), proving both the `none`-keyword acceptance and that genuinely invalid data
+is still rejected. Full workspace: 157/157 (156 + 1).
+

@@ -307,3 +307,88 @@ brand-model: 22  campaign-fixture: 7  change-impact: 9  persistence: 12
 portability: 5  renderers: 5  token-engine: 96
 ```
 **Total: 156/156**, via the one root command `npm test`.
+
+## DTCG shape vs. the real published spec (D15)
+
+Phase 0 could not reach the published DTCG Format Module spec text from this environment
+(outbound network access to `designtokens.org`/`design-tokens.github.io` is blocked — both
+hostnames fail DNS resolution, confirmed again via a `web-fetch` agent this session) and
+flagged the `color` `$value` shape as the one real unverified assumption. Phase 1A reached
+the spec a different way: `git clone`d the spec's own source repository,
+`design-tokens/community-group` (public GitHub repo, read access via this session's git
+proxy — `add_repo` confirmed no credentials needed), and read the actual current spec
+source directly:
+
+- `technical-reports/format/{design-token,aliases,groups,types}.md`
+- `technical-reports/format/composite-types.md`
+- `technical-reports/color/color-type.md`
+- `schemas/src/2025.10/format.json` (the formal JSON Schema)
+
+This is the "2025.10" draft — the same version token-engine's own code comments already
+named as the target, now actually checked against, not assumed.
+
+### Confirmed exactly correct
+
+| Area | Spec says | token-engine | Match |
+| --- | --- | --- | --- |
+| Color `$value` shape | `{colorSpace, components, alpha?, hex?}` (color-type.md "Format") | Same, in `TOKEN_TYPES.color` | ✅ exact |
+| Dimension `$value` | `{value: number, unit: "px"\|"rem"}` | Same | ✅ exact |
+| fontFamily `$value` | string or array of strings | Same | ✅ exact |
+| fontWeight `$value` | number [1,1000] or one of 18 named keyword aliases (exact list given in a table) | Same 18 keywords, verified one-for-one against the spec's table | ✅ exact |
+| number `$value` | plain JSON number | Same | ✅ exact |
+| Alias syntax | `{group.token}`, curly braces, dot-separated, resolves to the target's `$value` | Same (`resolve.js`'s `ALIAS_RE`) | ✅ exact |
+| border composite | `{color, width, style}` | Same required fields | ✅ core fields match |
+| shadow composite | `{color, offsetX, offsetY, blur, spread, inset?}` | `{color, offsetX, offsetY, blur, spread}` (required fields) | ✅ required fields match |
+| Component count per color space | every listed color space (sRGB, HSL, Lab, OKLCH, Display P3, etc.) has exactly 3 components | `components.length !== 3` check | ✅ correct for every space the spec defines |
+
+**This resolves Phase 0's one flagged uncertainty definitively**: the structured color
+object was the right call, not a guess that happened to work.
+
+### One real bug found and fixed (not just documented)
+
+The spec (color-type.md, "The `none` keyword"): *"The `none` keyword MAY be used in the
+`components` array to indicate that a component is not applicable or not specified."*
+`token-engine`'s color `check()` previously required every component to be a `number`,
+which would **reject** a spec-valid color value using `none` (e.g. HSL white,
+`components: ["none", 0, 100]`, the spec's own example). Fixed in `schema.js`: a component
+may now be the literal string `"none"` or a number in range. New test in
+`tests/tokens.test.mjs` proves both the fix (a `none`-bearing color validates cleanly) and
+that genuine garbage (neither a number nor `"none"`) is still rejected. **97/97**
+`token-engine` tests pass after the fix (96 original + 1 new).
+
+### Real gaps found, documented, deliberately NOT fixed (scope discipline, not oversight)
+
+| Gap | What the spec requires | What token-engine does |
+| --- | --- | --- |
+| `cubicBezier`, `duration` types | Both are defined, simple types (array of 4 numbers; `{value, unit: "ms"\|"s"}`) | Not modeled at all |
+| `gradient`, `transition` composite types | Defined, with exact sub-field shapes | Not modeled at all |
+| `strokeStyle` type | A string keyword (one of 8) OR an object `{dashArray, lineCap}` | Not modeled as its own type — `border.style` only checks `'style' in value`, not the actual keyword/object shape |
+| `$ref` (JSON Pointer aliasing) | **"Tools MUST support JSON Pointer syntax"** — a real, explicit MUST requirement | Not supported at all — only curly-brace `{path}` aliasing exists |
+| `$extends` (group inheritance) | Groups may inherit tokens/properties from another group, JSON-Schema-`$ref`-equivalent semantics | Not modeled |
+| `$root` (reserved token name for a group's own base value) | A group may have a `$root` token alongside its children | Not modeled |
+| `$deprecated` | Tokens and groups may be marked deprecated (`true`/`false`/explanation string) | Not modeled |
+| `$schema` | Spec's own examples all include `"$schema": "https://www.designtokens.org/schemas/2025.10/format.json"` at the document root | Not emitted by `dtcgExport.js`'s `toDTCG` |
+| Per-color-space component ranges | Each color space has its own valid range (e.g. HSL hue `[0,360)`, lightness `[0,100]`; sRGB `[0,1]`) | A single blanket `[0,1]` check applied regardless of `colorSpace` — correct for sRGB (what this app actually generates), silently wrong for any other space |
+| Typography `letterSpacing` | Listed as one of 5 properties the typography `$value` object MUST have, with no "(optional)" marking (unlike shadow's explicitly-marked-optional `inset`) | Treated as optional (`required` list in `TOKEN_TYPES.typography.check` omits it) — a plausible but not 100% certain reading; flagged, not silently resolved either way |
+
+**Why these are documented rather than fixed in Phase 1A:** every one of them is a real,
+separable chunk of work (a new type's full validation + serialization + a renderer-visible
+reason to exist, or a second alias-resolution mechanism parallel to the existing one).
+Building any of them without an actual consumer needing them would be exactly the
+"unnecessary dependencies and premature feature development" `AGENTS.md` warns against —
+none of Phase 0/1A's fixture data uses `cubicBezier`, `gradient`, `transition`, `$ref`,
+`$extends`, `$root`, or `$deprecated`, and the per-space range gap doesn't affect this
+app's own sRGB-only generated systems. They're named here, specifically and individually
+(not as a vague "more work needed" note), so whoever picks up Phase 1B/1C has a concrete,
+scoped list rather than having to re-derive it.
+
+### External tool compatibility — still explicitly unverified, not blocking
+
+Per 1A's own instruction ("report actual external import compatibility separately. Do not
+block on unavailable Figma/Tokens Studio access"): this environment has no access to
+Figma's variable import, Tokens Studio, or Style Dictionary to actually test a round trip.
+Spec-conformance (above) is now verified structurally — a meaningfully stronger claim than
+Phase 0's "unverified" — but **compatibility with any specific external tool remains
+untested and is not claimed**. That gap is unchanged from Phase 0 and is not a Phase 1A
+regression; it's a standing limitation of this environment, named here so it isn't
+conflated with the spec-conformance work that WAS done.

@@ -1,21 +1,26 @@
 // Design Tokens Community Group (DTCG) Format Module — schema primitives.
 //
-// IMPORTANT PROVENANCE NOTE: this implementation targets the DTCG Format
-// Module, version 2025.10 (https://www.designtokens.org/tr/2025.10/format/),
-// but this session could not fetch that spec text — outbound network access
-// to designtokens.org is blocked in this environment. Everything here is
-// built from trained knowledge of the format's long-stable mechanics
-// (groups, $value/$type/$description/$extensions, {dot.path} aliasing,
-// $type inheritance), which have been consistent across drafts. The one
-// area of real uncertainty is the `color` $value shape: earlier informal
-// "design tokens" conventions (and some tools, e.g. Style Dictionary) use a
-// plain hex string, while more recent DTCG drafts moved to a structured,
-// colorSpace-aware object to support wide-gamut color. This implementation
-// treats the structured object as canonical (see COLOR below) and accepts
-// a plain hex string on input as a convenience, normalizing it on save —
-// but this choice has not been verified against the live 2025.10 text in
-// this session. If you can supply the spec text, this is the first thing
-// to check.
+// PROVENANCE (updated Phase 1A, docs/DECISIONS.md D15): Phase 0 could not
+// reach the published spec text from this environment and flagged the
+// `color` $value shape as the one real unverified assumption. Phase 1A
+// cloned the spec's own source repository (design-tokens/community-group,
+// technical-reports/format/ and technical-reports/color/color-type.md) and
+// checked every TOKEN_TYPES entry below against it directly. The structured
+// color shape `{colorSpace, components, alpha?, hex?}` is confirmed exactly
+// correct, down to the optional alpha/hex fields — see
+// technical-reports/color/color-type.md's own "Format" section and example.
+// A plain hex string is still accepted here on input as a convenience
+// (normalized to the structured shape), which the spec itself does not
+// define as a token $value — documented honestly as this implementation's
+// own input-ergonomics choice, not a spec-defined form.
+//
+// Full comparison results, including real gaps found and NOT fixed here
+// (cubicBezier/duration/gradient/transition/strokeStyle types; $ref/$extends/
+// $root/$deprecated/$schema; per-colorSpace component range validation), are
+// in docs/VALIDATION.md's "DTCG shape vs. the real published spec" section.
+// One real bug WAS fixed here: the `none` keyword (spec: "the 'none' keyword
+// to indicate that a component is missing, or not applicable") is now
+// accepted in a color's `components` array — previously rejected outright.
 
 export const RESERVED_CHARS = /[.{}$]/;
 
@@ -36,7 +41,13 @@ export const TOKEN_TYPES = {
       if (typeof value === 'string') return /^#([0-9a-f]{6}|[0-9a-f]{8})$/i.test(value);
       if (value && typeof value === 'object') {
         if (!Array.isArray(value.components) || value.components.length !== 3) return false;
-        if (!value.components.every((c) => typeof c === 'number' && c >= 0 && c <= 1)) return false;
+        // Per spec, a component may be a number OR the literal string "none"
+        // (CSS Color 4's "missing component" keyword). Range-checking only
+        // applies to numeric components; this app's own seed data is all
+        // sRGB ([0,1] per component), so the [0,1] bound is kept — see
+        // docs/VALIDATION.md for the documented gap on other color spaces
+        // (e.g. HSL, LCH) whose components have different valid ranges.
+        if (!value.components.every((c) => c === 'none' || (typeof c === 'number' && c >= 0 && c <= 1))) return false;
         if (typeof value.colorSpace !== 'string') return false;
         if (value.alpha !== undefined && (typeof value.alpha !== 'number' || value.alpha < 0 || value.alpha > 1)) return false;
         if (value.hex !== undefined && !/^#([0-9a-f]{6}|[0-9a-f]{8})$/i.test(value.hex)) return false;

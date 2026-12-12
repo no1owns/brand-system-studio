@@ -151,3 +151,31 @@ test('toCSSVariables preserves alias relationships as var() references', () => {
   assert.match(css, /--color-brand-600: #b64e32;/);
   assert.match(css, /--semantic-color-action-primary: var\(--color-brand-600\);/);
 });
+
+// Phase 1A: verified against the real DTCG spec (technical-reports/color/
+// color-type.md, design-tokens/community-group) — "The 'none' keyword MAY
+// be used in the components array to indicate that a component is not
+// applicable or not specified." Previously rejected outright; see
+// docs/DECISIONS.md D15. NOTE: this check's component range is still
+// blanket [0,1] (correct for sRGB, not for e.g. HSL's [0,360)/[0,100]
+// ranges — a separate, documented, NOT-fixed-here gap, see
+// docs/VALIDATION.md), so this test deliberately uses [0,1]-range values
+// to isolate the "none" fix from that other known gap.
+test('validateDocument accepts the DTCG "none" keyword in a color\'s components array', () => {
+  const withNone = {
+    white: {
+      $type: 'color',
+      $value: { colorSpace: 'hsl', components: ['none', 0, 1], alpha: 1, hex: '#ffffff' },
+    },
+  };
+  assert.deepEqual(validateDocument(withNone).errors, []);
+
+  // A genuinely invalid non-numeric, non-"none" component is still rejected.
+  const withGarbage = {
+    broken: {
+      $type: 'color',
+      $value: { colorSpace: 'hsl', components: ['not-none', 0, 1] },
+    },
+  };
+  assert.ok(validateDocument(withGarbage).errors.some((e) => e.code === 'invalid-value'));
+});
