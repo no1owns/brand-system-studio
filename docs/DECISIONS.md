@@ -124,6 +124,53 @@ reference through the one reviewed, enumerated surface.
 from the root runs all six packages' suites in one command (135/135 passing — see
 `docs/VALIDATION.md`'s Phase 1A section).
 
+## D12: generalizing change-impact — messaging as a new type, rules as review-only, archives as a missing-reference check
+
+Decision, three parts:
+
+1. **Add `'messaging'` as a fourth `Dependency` type** in `brand-model` (`DEPENDENCY_TYPES`,
+   `validateDependency`), alongside the existing `token`/`rule`/`asset`. Bumped
+   `SCHEMA_VERSION` to `0.2.0` (additive: every existing `0.1.0`-shaped entity is still
+   structurally valid; only the stamped version string itself needs migrating on load —
+   the persistence package, `packages/persistence`, owns that). `campaign-fixture`'s four
+   deliverables now declare real `messaging` dependencies on the identity fields they
+   actually render (`tagline`, `name`, `messagingPillars`) — found by reading
+   `renderAdapters.js` directly, not guessed.
+2. **Rule hits never auto-regenerate content; they produce a `reviewFlag` instead.**
+   `proposeRevisionsForChange` splits each impacted deliverable's hits into rule vs.
+   non-rule; `render(...)` is only called when non-rule hits exist. This is the literal
+   "rule changes trigger review, not blind layout edits" requirement — rationale: a rule
+   is guidance a human evaluates against the actual composition (e.g. "is the mark still
+   clear of the busy area in this new crop?"), not a value with one mechanically correct
+   substitution the way a token's resolved color is.
+3. **"Archives" is interpreted narrowly, as a missing-reference check, not a full archive
+   lifecycle.** `findUnresolvableDependencies` reports a declared asset/rule id that
+   doesn't resolve against the current entity set. `brand-model` has no archive/soft-delete
+   status on any entity today, and inventing one with no real deliverable in this fixture
+   ever needing it would be exactly the "premature feature development" `AGENTS.md` warns
+   against. This is flagged here and in `packages/change-impact/README.md`'s "Known gaps"
+   as a deliberate scope narrowing, not a silent substitution — if a later phase needs real
+   archive semantics (e.g. "this asset was retired, and three deliverables still reference
+   it"), this function is the natural place to extend, not replace.
+
+Rationale for doing these together: all three came out of the same inventory pass over
+`campaign-fixture`'s actual declared dependencies and `renderAdapters.js`'s actual render
+inputs — "generalize... where actual consumers exist" (1A) is only honest if the new
+consumers are real, which is why `campaign.js`'s `dependsOn` arrays were extended using the
+real rule (`rules[0]`, the mandatory logo safe-area rule — the landing page already embeds
+that exact logo) and real identity fields, not synthetic ones invented to exercise the code
+path.
+
+**Verified:** `packages/change-impact/tests/impact.test.mjs` grew from 5 to 9 tests —
+logo replacement (asset type), rule revision (review flag, zero auto-proposals, approved
+revision asserted untouched), messaging update (new tagline reaches all four deliverables'
+proposed content), and missing-reference detection. All 9 pass; the four pre-existing
+Phase 0 tests pass unchanged in behavior (only their `proposeRevisionsForChange(...)` call
+sites were updated to destructure `{ proposals }` from the now `{ proposals, reviewFlags }`
+return shape). `campaign-fixture`'s own test suite (6/6) and `portability`'s (5/5) both
+still pass against the extended `dependsOn` arrays and the `brand-model` `0.2.0` schema
+bump with zero changes to their own assertions.
+
 ## D11: extract renderAdapters.js into its own `renderers` package
 
 Decision: move `campaign-fixture/src/renderAdapters.js` into a new package,

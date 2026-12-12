@@ -4,8 +4,11 @@ import assert from 'node:assert/strict';
 import { buildNordlightBrand, buildLaunchCampaign } from '@brand-system-studio/campaign-fixture';
 import { renderDeliverable } from '@brand-system-studio/renderers';
 import { resolveToken, colorToCss } from '@brand-system-studio/token-engine';
-import { validateDeliverableRevision, validateIntentionalOverride } from '@brand-system-studio/brand-model';
-import { computeAffected, findImpactedDeliverables, proposeRevisionsForChange, buildAliasGraph, transitivelyAffected } from '../src/index.js';
+import { createId, validateDeliverableRevision, validateIntentionalOverride } from '@brand-system-studio/brand-model';
+import {
+  computeAffected, findImpactedDeliverables, proposeRevisionsForChange, findUnresolvableDependencies,
+  buildAliasGraph, transitivelyAffected,
+} from '../src/index.js';
 
 function freshFixture() {
   const brandResult = buildNordlightBrand();
@@ -41,7 +44,7 @@ test('transitivelyAffected walks the real alias chain, not just the one path tha
 });
 
 test('changing a primitive flags exactly the deliverables that declare that dependency, and no others', () => {
-  const { brandResult, campaignResult, revisionsById, overridesByRevisionId } = freshFixture();
+  const { brandResult, campaignResult } = freshFixture();
   const affected = computeAffected({ system: brandResult.tokens, theme: 'light', changedTokenPaths: ['primitive.color.neutral.0'] });
   const impacted = findImpactedDeliverables(campaignResult.deliverables, affected);
   const impactedChannels = new Set(impacted.map(i => i.deliverable.channel));
@@ -52,19 +55,20 @@ test('changing a primitive flags exactly the deliverables that declare that depe
   assert.ok(!impactedChannels.has('display-ad'), 'display-ad overrides surface.default and never declared it as a dependency, so it must not be flagged');
 });
 
-test('proposing revisions for an impacted change creates new proposed revisions and leaves the approved originals byte-for-byte untouched', () => {
+test('proposing revisions for an impacted token change creates new proposed revisions, leaves approved originals byte-for-byte untouched, and raises no review flags', () => {
   const { brandResult, campaignResult, revisionsById, overridesByRevisionId } = freshFixture();
   const frozenOriginals = new Map([...revisionsById].map(([id, r]) => [id, JSON.parse(JSON.stringify(r))]));
 
   const newTokens = changeToken(brandResult.tokens, 'primitive.color.neutral.0', '#eeeeee');
   const affected = computeAffected({ system: brandResult.tokens, theme: 'light', changedTokenPaths: ['primitive.color.neutral.0'] });
 
-  const proposals = proposeRevisionsForChange({
+  const { proposals, reviewFlags } = proposeRevisionsForChange({
     deliverables: campaignResult.deliverables, revisionsById, overridesByRevisionId, affected,
     system: newTokens, theme: 'light', identity: brandResult.identity, logoRef: brandResult.logo.fileRef, render: renderDeliverable,
   });
 
   assert.equal(proposals.length, 3, 'landing-page, social, and email — not display-ad');
+  assert.equal(reviewFlags.length, 0, 'a pure token change never raises a review flag');
   for (const { deliverable, previousRevision, proposedRevision } of proposals) {
     assert.deepEqual(revisionsById.get(previousRevision.id), frozenOriginals.get(previousRevision.id), 'the approved original must be exactly as it was, after proposing a successor');
     assert.equal(proposedRevision.status, 'proposed');
@@ -86,7 +90,7 @@ test('an impacted deliverable with an intentional override keeps that override�
   const impacted = findImpactedDeliverables(campaignResult.deliverables, affected);
   assert.equal(impacted.length, 4, 'all four deliverables declare a dependency on action.primary');
 
-  const proposals = proposeRevisionsForChange({
+  const { proposals } = proposeRevisionsForChange({
     deliverables: campaignResult.deliverables, revisionsById, overridesByRevisionId, affected,
     system: newTokens, theme: 'light', identity: brandResult.identity, logoRef: brandResult.logo.fileRef, render: renderDeliverable,
   });
@@ -109,8 +113,99 @@ test('an impacted deliverable with an intentional override keeps that override�
 });
 
 test('an unrelated token change (a different typography scale) impacts only the one deliverable that actually declares it', () => {
-  const { brandResult, campaignResult, revisionsById, overridesByRevisionId } = freshFixture();
+  const { brandResult, campaignResult } = freshFixture();
   const affected = computeAffected({ system: brandResult.tokens, theme: 'light', changedTokenPaths: ['semantic.typography.heading.1'] });
   const impacted = findImpactedDeliverables(campaignResult.deliverables, affected);
   assert.deepEqual(impacted.map(i => i.deliverable.channel), ['landing-page'], 'only the landing page declares a dependency on heading.1');
+});
+
+test('logo replacement (asset-type change) impacts only the deliverable that embeds it, and the proposal picks up the new file', () => {
+  const { brandResult, campaignResult, revisionsById, overridesByRevisionId } = freshFixture();
+  const affected = computeAffected({ system: brandResult.tokens, theme: 'light', changedAssetIds: [brandResult.logo.id] });
+  const impacted = findImpactedDeliverables(campaignResult.deliverables, affected);
+  assert.deepEqual(impacted.map(i => i.deliverable.channel), ['landing-page'], 'only the landing page embeds the logo asset');
+
+  const NEW_LOGO_REF = 'packages/campaign-fixture/assets/nordlight-mark-v2.svg';
+  const { proposals, reviewFlags } = proposeRevisionsForChange({
+    deliverables: campaignResult.deliverables, revisionsById, overridesByRevisionId, affected,
+    system: brandResult.tokens, theme: 'light', identity: brandResult.identity, logoRef: NEW_LOGO_REF, render: renderDeliverable,
+  });
+
+  assert.equal(reviewFlags.length, 0, 'an asset replacement is mechanically resolvable — it does not need human review the way a rule change does');
+  assert.equal(proposals.length, 1);
+  assert.ok(proposals[0].proposedRevision.content.html.includes(NEW_LOGO_REF), 'the proposed landing page must reference the NEW logo file');
+  assert.ok(!proposals[0].proposedRevision.content.html.includes(brandResult.logo.fileRef), 'the proposed landing page must not still reference the OLD logo file');
+});
+
+test('a rule revision flags the deliverable that depends on it for REVIEW, without auto-regenerating its content', () => {
+  const { brandResult, campaignResult, revisionsById, overridesByRevisionId } = freshFixture();
+  const logoSafeAreaRule = brandResult.rules[0];
+
+  const affected = computeAffected({ system: brandResult.tokens, theme: 'light', changedRuleIds: [logoSafeAreaRule.id] });
+  const impacted = findImpactedDeliverables(campaignResult.deliverables, affected);
+  assert.deepEqual(impacted.map(i => i.deliverable.channel), ['landing-page'], 'only the landing page declares a dependency on the logo safe-area rule');
+
+  const { proposals, reviewFlags } = proposeRevisionsForChange({
+    deliverables: campaignResult.deliverables, revisionsById, overridesByRevisionId, affected,
+    system: brandResult.tokens, theme: 'light', identity: brandResult.identity, logoRef: brandResult.logo.fileRef, render: renderDeliverable,
+  });
+
+  assert.equal(proposals.length, 0, 'a rule-only hit must NOT produce an auto-generated content proposal');
+  assert.equal(reviewFlags.length, 1);
+  assert.equal(reviewFlags[0].deliverable.channel, 'landing-page');
+  assert.equal(reviewFlags[0].ruleHits.length, 1);
+  assert.equal(reviewFlags[0].ruleHits[0].id, logoSafeAreaRule.id);
+
+  // The approved revision itself must be completely untouched — a review
+  // flag is advisory, never a silent edit.
+  const originalRevision = revisionsById.get(campaignResult.deliverables.find(d => d.channel === 'landing-page').currentRevisionId);
+  assert.deepEqual(reviewFlags[0].revision, originalRevision);
+});
+
+test('a messaging update (new tagline) impacts every deliverable that renders it, and the proposal contains the new text', () => {
+  const { brandResult, campaignResult, revisionsById, overridesByRevisionId } = freshFixture();
+  const affected = computeAffected({ system: brandResult.tokens, theme: 'light', changedMessagingFields: ['tagline'] });
+  const impacted = findImpactedDeliverables(campaignResult.deliverables, affected);
+  assert.deepEqual(
+    new Set(impacted.map(i => i.deliverable.channel)),
+    new Set(['landing-page', 'social', 'display-ad', 'email']),
+    'every deliverable declares a dependency on the tagline',
+  );
+
+  const newIdentity = { ...brandResult.identity, tagline: 'Boring infrastructure, on purpose. Now with fewer surprises.' };
+  const { proposals, reviewFlags } = proposeRevisionsForChange({
+    deliverables: campaignResult.deliverables, revisionsById, overridesByRevisionId, affected,
+    system: brandResult.tokens, theme: 'light', identity: newIdentity, logoRef: brandResult.logo.fileRef, render: renderDeliverable,
+  });
+
+  assert.equal(reviewFlags.length, 0, 'a messaging update is mechanically resolvable, same as a token or asset change');
+  assert.equal(proposals.length, 4);
+  for (const p of proposals) {
+    const content = p.proposedRevision.content.html ?? p.proposedRevision.content.svg;
+    assert.ok(content.includes(newIdentity.tagline), `${p.deliverable.channel}'s proposed content must contain the NEW tagline`);
+    assert.ok(!content.includes(brandResult.identity.tagline), `${p.deliverable.channel}'s proposed content must not still contain the OLD tagline`);
+  }
+});
+
+test('findUnresolvableDependencies reports a dependency pointing at an asset/rule id that no longer exists, without throwing', () => {
+  const { brandResult } = freshFixture();
+  const assetsById = new Map([[brandResult.logo.id, brandResult.logo]]);
+  const rulesById = new Map(brandResult.rules.map(r => [r.id, r]));
+
+  const deliverableWithAMissingAsset = {
+    dependsOn: [
+      { type: 'asset', id: brandResult.logo.id },
+      { type: 'asset', id: createId('asset') }, // a plausible-looking id that was never actually created — simulates an archived/deleted asset
+      { type: 'rule', id: brandResult.rules[0].id },
+    ],
+  };
+
+  const unresolvable = findUnresolvableDependencies(deliverableWithAMissingAsset, { assetsById, rulesById });
+  assert.equal(unresolvable.length, 1);
+  assert.equal(unresolvable[0].type, 'asset');
+  assert.notEqual(unresolvable[0].id, brandResult.logo.id, 'the real, existing asset id must not be flagged');
+
+  // A deliverable with every reference intact reports nothing.
+  const clean = { dependsOn: [{ type: 'asset', id: brandResult.logo.id }, { type: 'rule', id: brandResult.rules[0].id }] };
+  assert.deepEqual(findUnresolvableDependencies(clean, { assetsById, rulesById }), []);
 });

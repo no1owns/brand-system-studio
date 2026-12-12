@@ -9,7 +9,12 @@
 
 import { isValidId, kindOf } from './ids.js';
 
-export const SCHEMA_VERSION = '0.1.0';
+// 0.2.0 (Phase 1A): added 'messaging' as a valid Dependency type (see
+// validateDependency below) — additive, every 0.1.0-shaped entity remains
+// structurally valid except for its stamped schemaVersion string itself,
+// which a loader must migrate on read (see docs/DECISIONS.md D12 and the
+// persistence contract's migration responsibility, packages/persistence).
+export const SCHEMA_VERSION = '0.2.0';
 
 const STRING = (v) => typeof v === 'string' && v.length > 0;
 const OPTIONAL_STRING = (v) => v === undefined || typeof v === 'string';
@@ -117,13 +122,22 @@ export function validateCampaign(campaign) {
   return { errors };
 }
 
+// Phase 1A: 'messaging' added as a fourth dependency type (brand identity
+// fields — tagline, voice, name, messagingPillars — are real render inputs,
+// same as a token or asset; see renderAdapters.js and docs/DECISIONS.md
+// D12). No "template" type yet — no entity in this model represents a
+// template, so adding one now would be speculative, not a real consumer.
+export const DEPENDENCY_TYPES = ['token', 'rule', 'asset', 'messaging'];
+const MESSAGING_FIELDS = ['name', 'tagline', 'voice', 'messagingPillars'];
+
 export function validateDependency(dep) {
   const errors = [];
   if (!dep || typeof dep !== 'object') { errors.push('dependency: must be an object'); return { errors }; }
-  if (!['token', 'rule', 'asset'].includes(dep.type)) errors.push('dependency: type must be "token", "rule", or "asset"');
+  if (!DEPENDENCY_TYPES.includes(dep.type)) errors.push(`dependency: type must be one of ${DEPENDENCY_TYPES.join(', ')}`);
   if (dep.type === 'token' && !STRING(dep.path)) errors.push('dependency: a token dependency needs a path');
   if (dep.type === 'rule' && !isValidId(dep.id, 'brandrule')) errors.push('dependency: a rule dependency needs a brandrule id');
   if (dep.type === 'asset' && !isValidId(dep.id, 'asset')) errors.push('dependency: an asset dependency needs an asset id');
+  if (dep.type === 'messaging' && !MESSAGING_FIELDS.includes(dep.field)) errors.push(`dependency: a messaging dependency needs field to be one of ${MESSAGING_FIELDS.join(', ')}`);
   return { errors };
 }
 

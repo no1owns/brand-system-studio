@@ -197,3 +197,32 @@ archive rather than inside it; no package integrity/checksum mechanism exists ye
 - Every `package.json`'s `dependencies`/`devDependencies` now reflects the *real* import graph found in Phase 1A's inventory (`docs/WORKLOG.md`): e.g. `change-impact`'s `dependencies` lists only `token-engine`+`brand-model` (what its `src/` actually imports), with `campaign-fixture`+`renderers` in `devDependencies` (only its `scripts/`+`tests/` touch them) — this distinction is not cosmetic, it's the literal boundary the inventory grep found.
 
 **Test count accounting:** 130 (Phase 0 final) → 135 (Phase 1A so far) = +5, all from `packages/renderers/tests/renderAdapters.test.mjs`, the new dedicated test suite proving the extracted renderer works against a generic, non-Nordlight brand. No existing test was deleted, skipped, or weakened to make the refactor pass — every one of the original 130 still runs, now via its package's updated (but behavior-identical) import paths.
+
+## Generalized change-impact (D12): rule/asset/messaging, not just tokens
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (`packages/change-impact/`) | **9 tests, 9 pass, 0 fail** (5 original + 4 new). |
+| `node scripts/demo.mjs` | Ran live; output quoted below, not fabricated. |
+| `node --test tests/*.test.mjs` (`packages/campaign-fixture/`), re-run after extending `dependsOn` and bumping `brand-model` to schema `0.2.0` | **6/6 pass**, unchanged assertions — the extended fixture is still fully valid. |
+| `node --test tests/*.test.mjs` (`packages/brand-model/`), re-run after the schema bump | **18/18 pass.** |
+| `node --test tests/*.test.mjs` (`packages/portability/`), re-run (consumes `campaign-fixture`) | **5/5 pass.** |
+
+**The four new tests, what each actually proves:**
+1. *Logo replacement (asset type)* — `changedAssetIds: [logo.id]` impacts only `landing-page` (the one deliverable that embeds the logo); passing a new `logoRef` through `proposeRevisionsForChange` produces a proposed revision whose HTML contains the new file path and not the old one.
+2. *Rule revision* — `changedRuleIds: [logoSafeAreaRule.id]` impacts only `landing-page` (the one deliverable declaring that rule dependency); `proposeRevisionsForChange` returns **zero** content proposals and **one** `reviewFlag`; the flagged deliverable's revision is asserted `deepEqual` to the original — not even a draft gets created.
+3. *Messaging update* — `changedMessagingFields: ['tagline']` impacts all four deliverables (each declares a `messaging` dependency on `tagline`); passing an updated `identity` object through produces proposals whose rendered content contains the new tagline text and not the old one.
+4. *Missing reference* — a synthetic deliverable with one real asset id and one freshly-`createId`'d (never-registered) asset id correctly flags only the fake one via `findUnresolvableDependencies`, without throwing; a deliverable with every reference intact reports nothing.
+
+**Actual `node scripts/demo.mjs` output, rule-revision section** (the brand's existing token-change scenario from Phase 0 runs first, unchanged; this is the new section appended after it):
+
+```
+--- Phase 1A: rule revision (reviewed, not auto-regenerated) ---
+
+Change: brandrule brandrule_d6e89c21-08e3-4ee2-8a33-ca630c30705a revised — "Never place the primary mark over a busy photograph without a solid-color safe area behind it."
+
+Auto-generated content proposals: 0 (a rule change never produces one — there is nothing mechanical to resolve)
+  - landing-page flagged for REVIEW (not regenerated): rule change requires human review, not an automatic re-render
+```
+
+**What this demonstrates, directly against 1A's requirement:** "rule changes trigger review, not blind layout edits" is not a special-cased `if` statement bolted onto the output — `proposeRevisionsForChange` only calls the injected `render(...)` function when a deliverable has at least one *non*-rule hit, so a rule-only impact structurally cannot produce auto-regenerated content; the review flag is the only output. The `findUnresolvableDependencies` test is Phase 1A's (narrower, documented — see D12) interpretation of the "archives" requirement, since `brand-model` has no archive/soft-delete lifecycle yet.

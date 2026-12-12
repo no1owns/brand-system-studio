@@ -42,7 +42,7 @@ for (const { deliverable, hits } of impacted) {
 }
 console.log();
 
-const proposals = proposeRevisionsForChange({
+const { proposals } = proposeRevisionsForChange({
   deliverables: campaignResult.deliverables, revisionsById, overridesByRevisionId, affected,
   system: newTokens, theme: 'light', identity: brandResult.identity, logoRef: brandResult.logo.fileRef, render: renderDeliverable,
 });
@@ -54,4 +54,20 @@ for (const p of proposals) {
     console.log(`    carries forward ${p.carriedOverrides.length} intentional override(s), unchanged: ${p.carriedOverrides.map(o => `${o.target.path}=${o.overrideValue}`).join(', ')}`);
   }
   console.log(`    approved original ${p.previousRevision.id} is untouched and still addressable.`);
+}
+
+// Phase 1A: a RULE revision behaves differently — it is never auto-resolved
+// into a content proposal, only flagged for human review.
+console.log('\n--- Phase 1A: rule revision (reviewed, not auto-regenerated) ---\n');
+const logoSafeAreaRule = brandResult.rules[0];
+console.log(`Change: brandrule ${logoSafeAreaRule.id} revised — "${logoSafeAreaRule.description}"\n`);
+
+const ruleAffected = computeAffected({ system: brandResult.tokens, theme: 'light', changedRuleIds: [logoSafeAreaRule.id] });
+const { proposals: ruleProposals, reviewFlags } = proposeRevisionsForChange({
+  deliverables: campaignResult.deliverables, revisionsById, overridesByRevisionId, affected: ruleAffected,
+  system: brandResult.tokens, theme: 'light', identity: brandResult.identity, logoRef: brandResult.logo.fileRef, render: renderDeliverable,
+});
+console.log(`Auto-generated content proposals: ${ruleProposals.length} (a rule change never produces one — there is nothing mechanical to resolve)`);
+for (const f of reviewFlags) {
+  console.log(`  - ${f.deliverable.channel} flagged for REVIEW (not regenerated): ${f.reason}`);
 }

@@ -15,7 +15,12 @@ const THEME = 'light';
 // recorded as an IntentionalOverride, not a silent one-off hex edit.
 const DISPLAY_AD_OVERRIDE = { 'semantic.color.surface.default': '#0a0a0a', 'semantic.color.text.primary': '#f5f5f5' };
 
-export function buildLaunchCampaign({ brand, version, identity, tokens, logo }) {
+export function buildLaunchCampaign({ brand, version, identity, tokens, logo, rules }) {
+  // Phase 1A: the mandatory rule governing the primary mark's placement
+  // (brand.js's rules[0]) — declared as a real dependency below on the one
+  // deliverable that actually embeds the logo, so a rule revision can be
+  // tested against a real consumer, not a synthetic one.
+  const logoSafeAreaRule = rules[0];
   const project = createProject({ brandId: brand.id, name: 'Q1 Monitoring Launch' });
 
   const campaign = createCampaign({
@@ -34,6 +39,10 @@ export function buildLaunchCampaign({ brand, version, identity, tokens, logo }) 
         { type: 'token', path: 'semantic.color.action.primary' },
         { type: 'token', path: 'semantic.typography.heading.1' },
         { type: 'asset', id: logo.id },
+        { type: 'rule', id: logoSafeAreaRule.id },
+        { type: 'messaging', field: 'name' },
+        { type: 'messaging', field: 'tagline' },
+        { type: 'messaging', field: 'messagingPillars' },
       ],
       render: () => ({ html: renderLandingPage(tokens, THEME, identity, { logoRef: logo.fileRef }) }),
     },
@@ -44,6 +53,8 @@ export function buildLaunchCampaign({ brand, version, identity, tokens, logo }) 
         { type: 'token', path: 'semantic.color.surface.default' },
         { type: 'token', path: 'semantic.color.action.primary' },
         { type: 'token', path: 'semantic.typography.heading.2' },
+        { type: 'messaging', field: 'name' },
+        { type: 'messaging', field: 'tagline' },
       ],
       render: () => ({ svg: renderSocialGraphic(tokens, THEME, identity) }),
     },
@@ -53,6 +64,7 @@ export function buildLaunchCampaign({ brand, version, identity, tokens, logo }) 
       dependsOn: [
         { type: 'token', path: 'semantic.color.action.primary' },
         { type: 'token', path: 'semantic.typography.heading.2' },
+        { type: 'messaging', field: 'tagline' },
       ],
       render: () => ({ html: renderDisplayAd(tokens, THEME, identity, DISPLAY_AD_OVERRIDE) }),
       overrides: [
@@ -67,6 +79,8 @@ export function buildLaunchCampaign({ brand, version, identity, tokens, logo }) 
         { type: 'token', path: 'semantic.color.surface.default' },
         { type: 'token', path: 'semantic.color.action.primary' },
         { type: 'token', path: 'semantic.typography.body.default' },
+        { type: 'messaging', field: 'tagline' },
+        { type: 'messaging', field: 'messagingPillars' },
       ],
       render: () => ({ html: renderEmail(tokens, THEME, identity) }),
     },
