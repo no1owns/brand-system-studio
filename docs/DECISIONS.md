@@ -124,6 +124,23 @@ reference through the one reviewed, enumerated surface.
 from the root runs all six packages' suites in one command (135/135 passing — see
 `docs/VALIDATION.md`'s Phase 1A section).
 
+## D11: extract renderAdapters.js into its own `renderers` package
+
+Decision: move `campaign-fixture/src/renderAdapters.js` into a new package,
+`packages/renderers`, unchanged in logic (only its token-engine import switched to the new
+barrel). `campaign-fixture` now imports `renderLandingPage`/etc. from `@brand-system-studio/renderers`
+instead of a local relative file; so does `portability/src/buildContextPackage.js`.
+
+Rationale: Phase 1A's inventory (`docs/WORKLOG.md`) found this was the one real violation
+of "no app imports from tests or generated fixtures" — `renderAdapters.js` isn't actually
+fixture data (every value it embeds is a function parameter), but it lived inside the
+fixture package, so `portability`'s production `src/` code had to import from a package
+named "fixture" to get ordinary rendering logic. `packages/renderers/tests/renderAdapters.test.mjs`
+proves the extraction is real, not just organizational: every test builds a generic,
+non-Nordlight brand ("Acme Freight"), and the package's `package.json` depends on nothing
+but `token-engine` — there is no path, direct or transitive, from `renderers` back to
+`campaign-fixture`.
+
 ## D12: generalizing change-impact — messaging as a new type, rules as review-only, archives as a missing-reference check
 
 Decision, three parts:
@@ -171,19 +188,36 @@ return shape). `campaign-fixture`'s own test suite (6/6) and `portability`'s (5/
 still pass against the extended `dependsOn` arrays and the `brand-model` `0.2.0` schema
 bump with zero changes to their own assertions.
 
-## D11: extract renderAdapters.js into its own `renderers` package
+## D13: a second real ApplicationSystem, and where rule-inheritance resolution lives
 
-Decision: move `campaign-fixture/src/renderAdapters.js` into a new package,
-`packages/renderers`, unchanged in logic (only its token-engine import switched to the new
-barrel). `campaign-fixture` now imports `renderLandingPage`/etc. from `@brand-system-studio/renderers`
-instead of a local relative file; so does `portability/src/buildContextPackage.js`.
+Decision: add a second `ApplicationSystem` to the Nordlight fixture — "Programmatic
+Display," with an exception on `rules[2]` (the light-theme *preference* rule, whose own
+text already carves out "an out-of-home or dark-environment placement" — a 300x250 banner
+inside an ad network's dark template is exactly that). The existing single campaign (which
+already includes the `display-ad` deliverable) is now associated with this system via
+`Campaign.applicationSystemId`. The rule-inheritance/exception resolution logic itself
+(`effectiveRulesForSystem`) lives in `brand-model`, not `campaign-fixture` or
+`change-impact` — it's a pure function of `(rules, system)`, with no dependency on tokens,
+rendering, or any fixture, so it belongs with the domain model that defines
+`ApplicationSystem` and `BrandRule` in the first place.
 
-Rationale: Phase 1A's inventory (`docs/WORKLOG.md`) found this was the one real violation
-of "no app imports from tests or generated fixtures" — `renderAdapters.js` isn't actually
-fixture data (every value it embeds is a function parameter), but it lived inside the
-fixture package, so `portability`'s production `src/` code had to import from a package
-named "fixture" to get ordinary rendering logic. `packages/renderers/tests/renderAdapters.test.mjs`
-proves the extraction is real, not just organizational: every test builds a generic,
-non-Nordlight brand ("Acme Freight"), and the package's `package.json` depends on nothing
-but `token-engine` — there is no path, direct or transitive, from `renderers` back to
-`campaign-fixture`.
+Rationale: 1A asks for "different channel constraints," and `rules[2]`'s own wording gives
+Programmatic Display a *different, textually justified* exception from Paid Social's
+(`rules[1]`, a type-scale rule) — not an arbitrary second exception invented just to hit a
+count. Attaching the existing campaign (rather than building a second one) keeps "existing
+four campaign outputs" (1A's own instruction) literally true while still giving the new
+system a real consumer: the display-ad deliverable's own `IntentionalOverride` (content
+level) and the system's rule exception (policy level) now both independently justify the
+same real-world deviation — two distinct mechanisms in the model, deliberately exercised
+together rather than one standing in for the other.
+
+**Verified:** `brand-model/tests/applicationSystems.test.mjs` (new, 4 tests) proves, with a
+synthetic 3-rule/2-system fixture: full inheritance when a system has no exceptions; an
+exception overriding exactly the one named rule and no others on the same system; the
+critical non-leak case — two sibling systems' own exceptions never appear on each other's
+effective rules; and a stale exception referencing a nonexistent rule id is ignored, not an
+error. `campaign-fixture/tests/campaign.test.mjs` repeats the non-leak proof against the
+*real* fixture's two real systems (not just the synthetic one), and asserts
+`campaign.applicationSystemId` is wired correctly. All pre-existing suites
+(`campaign-fixture` 6→7, `brand-model` 18→22) pass unchanged in their prior assertions.
+

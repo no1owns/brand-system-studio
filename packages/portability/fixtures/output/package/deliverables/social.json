@@ -1,7 +1,7 @@
 {
   "kind": "editable-source",
   "deliverable": {
-    "id": "deliverable_7535b299-6b67-4615-9d00-525310e01292",
+    "id": "deliverable_10926010-190f-44c2-aab3-39198128ecfd",
     "channel": "social",
     "name": "Organic social announcement graphic",
     "dependsOn": [
@@ -16,15 +16,23 @@
       {
         "type": "token",
         "path": "semantic.typography.heading.2"
+      },
+      {
+        "type": "messaging",
+        "field": "name"
+      },
+      {
+        "type": "messaging",
+        "field": "tagline"
       }
     ],
-    "currentRevisionId": "deliverablerevision_e341c002-8e03-4ada-8c2c-88e1d1543b01"
+    "currentRevisionId": "deliverablerevision_63695d63-d373-4dfa-bb31-3bda4f941e6a"
   },
   "currentRevision": {
-    "id": "deliverablerevision_e341c002-8e03-4ada-8c2c-88e1d1543b01",
+    "id": "deliverablerevision_63695d63-d373-4dfa-bb31-3bda4f941e6a",
     "status": "approved",
-    "basedOnBrandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
-    "createdAt": "2026-12-11T05:09:32.482Z",
+    "basedOnBrandVersionId": "brandversion_d33e8314-d8e0-477e-997b-ee898b5575ad",
+    "createdAt": "2026-12-12T03:21:18.798Z",
     "overrideIds": []
   },
   "intentionalOverrides": []

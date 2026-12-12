@@ -6,10 +6,11 @@ import { resolveToken, colorToCss } from '@brand-system-studio/token-engine';
 import {
   validateBrand, validateBrandVersion, validateAsset, validateBrandRule, validateApplicationSystem,
   validateProject, validateCampaign, validateDeliverable, validateDeliverableRevision, validateIntentionalOverride,
+  effectiveRulesForSystem,
 } from '@brand-system-studio/brand-model';
 
 test('buildNordlightBrand produces a fully valid, approved brand', () => {
-  const { brand, version, rules, logo, paidSocialSystem } = buildNordlightBrand();
+  const { brand, version, rules, logo, paidSocialSystem, programmaticDisplaySystem } = buildNordlightBrand();
   assert.deepEqual(validateBrand(brand).errors, []);
   assert.deepEqual(validateBrandVersion(version).errors, []);
   assert.equal(version.status, 'approved');
@@ -17,6 +18,29 @@ test('buildNordlightBrand produces a fully valid, approved brand', () => {
   for (const rule of rules) assert.deepEqual(validateBrandRule(rule).errors, []);
   assert.deepEqual(validateApplicationSystem(paidSocialSystem).errors, []);
   assert.equal(paidSocialSystem.ruleExceptions.length, 1, 'the paid social system declares its one rule exception');
+  assert.deepEqual(validateApplicationSystem(programmaticDisplaySystem).errors, []);
+  assert.equal(programmaticDisplaySystem.ruleExceptions.length, 1, 'the programmatic display system declares its own, different rule exception');
+});
+
+test('two real application systems on the same brand have independent rule exceptions that do not leak into each other', () => {
+  const { rules, paidSocialSystem, programmaticDisplaySystem } = buildNordlightBrand();
+
+  const paidSocialEffective = new Map(effectiveRulesForSystem(rules, paidSocialSystem).map(e => [e.rule.id, e]));
+  const displayEffective = new Map(effectiveRulesForSystem(rules, programmaticDisplaySystem).map(e => [e.rule.id, e]));
+
+  // Paid Social excepts rules[1] (the heading-scale recommendation) and nothing else.
+  assert.equal(paidSocialEffective.get(rules[1].id).excepted, true);
+  assert.equal(paidSocialEffective.get(rules[0].id).excepted, false);
+  assert.equal(paidSocialEffective.get(rules[2].id).excepted, false, 'Paid Social must NOT inherit Programmatic Display\'s exception on rules[2]');
+
+  // Programmatic Display excepts rules[2] (the light-theme preference) and nothing else.
+  assert.equal(displayEffective.get(rules[2].id).excepted, true);
+  assert.equal(displayEffective.get(rules[0].id).excepted, false);
+  assert.equal(displayEffective.get(rules[1].id).excepted, false, 'Programmatic Display must NOT inherit Paid Social\'s exception on rules[1]');
+
+  // Both systems fully inherit the one MANDATORY rule — neither has (or should have) an exception to it.
+  assert.equal(paidSocialEffective.get(rules[0].id).excepted, false);
+  assert.equal(displayEffective.get(rules[0].id).excepted, false);
 });
 
 test('the brand declares all three rule severities (mandatory/recommended/preference)', () => {
@@ -33,6 +57,7 @@ test('buildLaunchCampaign produces one project, one campaign, and four valid del
 
   assert.deepEqual(validateProject(project).errors, []);
   assert.deepEqual(validateCampaign(campaign).errors, []);
+  assert.equal(campaign.applicationSystemId, brandResult.programmaticDisplaySystem.id, 'the campaign is associated with the Programmatic Display system (it includes the display-ad deliverable)');
   assert.equal(deliverables.length, 4);
   assert.deepEqual(new Set(deliverables.map(d => d.channel)), new Set(['landing-page', 'social', 'display-ad', 'email']));
   for (const d of deliverables) assert.deepEqual(validateDeliverable(d).errors, []);

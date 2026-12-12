@@ -1,7 +1,7 @@
 {
   "kind": "editable-source",
   "deliverable": {
-    "id": "deliverable_2b3479b4-3092-4b28-aaff-4ed27d57e803",
+    "id": "deliverable_4aa24974-9d74-4988-9581-860361fd127d",
     "channel": "email",
     "name": "Launch announcement email",
     "dependsOn": [
@@ -16,15 +16,23 @@
       {
         "type": "token",
         "path": "semantic.typography.body.default"
+      },
+      {
+        "type": "messaging",
+        "field": "tagline"
+      },
+      {
+        "type": "messaging",
+        "field": "messagingPillars"
       }
     ],
-    "currentRevisionId": "deliverablerevision_bc00f66b-fcdd-4a07-9b06-ae2a8d9966c0"
+    "currentRevisionId": "deliverablerevision_d68cbb71-148b-4255-85f9-f42ce506d816"
   },
   "currentRevision": {
-    "id": "deliverablerevision_bc00f66b-fcdd-4a07-9b06-ae2a8d9966c0",
+    "id": "deliverablerevision_d68cbb71-148b-4255-85f9-f42ce506d816",
     "status": "approved",
-    "basedOnBrandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
-    "createdAt": "2026-12-11T05:09:32.483Z",
+    "basedOnBrandVersionId": "brandversion_d33e8314-d8e0-477e-997b-ee898b5575ad",
+    "createdAt": "2026-12-12T03:21:18.800Z",
     "overrideIds": []
   },
   "intentionalOverrides": []

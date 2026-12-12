@@ -226,3 +226,35 @@ Auto-generated content proposals: 0 (a rule change never produces one — there 
 ```
 
 **What this demonstrates, directly against 1A's requirement:** "rule changes trigger review, not blind layout edits" is not a special-cased `if` statement bolted onto the output — `proposeRevisionsForChange` only calls the injected `render(...)` function when a deliverable has at least one *non*-rule hit, so a rule-only impact structurally cannot produce auto-regenerated content; the review flag is the only output. The `findUnresolvableDependencies` test is Phase 1A's (narrower, documented — see D12) interpretation of the "archives" requirement, since `brand-model` has no archive/soft-delete lifecycle yet.
+
+## Second application system with tested inheritance/exceptions (D13)
+
+| Command | Result |
+| --- | --- |
+| `node --test tests/*.test.mjs` (`packages/brand-model/`) | **22/22 pass** (18 original + 4 new, `tests/applicationSystems.test.mjs`). |
+| `node --test tests/*.test.mjs` (`packages/campaign-fixture/`) | **7/7 pass** (6 original + 1 new, the real-fixture non-leak proof). |
+| `node scripts/generate.mjs` (`packages/campaign-fixture/`), re-run after wiring `campaign.applicationSystemId` | Still writes all four deliverable outputs + `campaign.json` with no errors. |
+
+**What was added:** a second real `ApplicationSystem`, "Programmatic Display," on the same
+Nordlight brand as the existing "Paid Social" system, with its own distinct rule exception
+(`rules[2]`, the light-theme preference rule — its own text exempts "an out-of-home or
+dark-environment placement," which a display ad inside an ad network's dark template
+genuinely is). `brand-model/src/applicationSystems.js`'s new `effectiveRulesForSystem(rules, system)`
+resolves a system's inherited vs. excepted rules; the existing campaign (still exactly the
+same four deliverables — nothing restructured) is now associated with Programmatic Display
+via `Campaign.applicationSystemId`, since it includes the `display-ad` deliverable.
+
+**The critical "no leak" proof, run twice, at two levels:**
+1. `brand-model/tests/applicationSystems.test.mjs`, against a synthetic 3-rule/2-system
+   fixture built just for the test: System A's exception on Rule A does not appear when
+   querying System B's effective rules, and vice versa; a rule with zero exceptions is
+   inherited untouched by both.
+2. `campaign-fixture/tests/campaign.test.mjs`, against the *real* fixture's two real
+   systems: Paid Social's exception (`rules[1]`) does not appear in Programmatic Display's
+   effective rules, and Programmatic Display's exception (`rules[2]`) does not appear in
+   Paid Social's — both systems fully inherit the one mandatory rule (`rules[0]`), since
+   neither declares an exception to it.
+
+Both levels pass, giving the non-leak guarantee direct unit coverage (isolated from any
+fixture specifics) and direct integration coverage (against the actual brand data the rest
+of Phase 0/1A's deliverables are built on).

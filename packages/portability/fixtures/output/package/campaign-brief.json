@@ -1,38 +1,38 @@
 {
   "project": {
-    "id": "project_a13d6e3a-64e7-41f8-b75f-845befa2271b",
+    "id": "project_a667da0d-ed9f-4727-9e70-af66abd81e36",
     "name": "Q1 Monitoring Launch"
   },
   "campaign": {
-    "id": "campaign_52dfa70e-d831-4317-a39f-70f5a25787bb",
+    "id": "campaign_0e4e52c3-fd23-4df2-af41-be50790c2b0f",
     "name": "Flagship Monitoring Launch",
     "brief": "Introduce Nordlight’s new always-on infrastructure monitoring line to platform engineering teams at mid-size companies.",
-    "brandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6"
+    "brandVersionId": "brandversion_d33e8314-d8e0-477e-997b-ee898b5575ad"
   },
   "deliverableSummary": [
     {
-      "id": "deliverable_66a495bd-980c-4723-bcd5-739f5da02872",
+      "id": "deliverable_34e3f0eb-21e0-4b00-9c52-b97cedb3fac6",
       "channel": "landing-page",
       "name": "Launch landing page",
-      "currentRevisionId": "deliverablerevision_548d8f24-2c2c-4823-9264-b91d4398be06"
+      "currentRevisionId": "deliverablerevision_4d59b17f-5e0c-48f7-99af-01bd89a27d78"
     },
     {
-      "id": "deliverable_7535b299-6b67-4615-9d00-525310e01292",
+      "id": "deliverable_10926010-190f-44c2-aab3-39198128ecfd",
       "channel": "social",
       "name": "Organic social announcement graphic",
-      "currentRevisionId": "deliverablerevision_e341c002-8e03-4ada-8c2c-88e1d1543b01"
+      "currentRevisionId": "deliverablerevision_63695d63-d373-4dfa-bb31-3bda4f941e6a"
     },
     {
-      "id": "deliverable_fd3a16e9-d527-4c89-b403-311b75951da4",
+      "id": "deliverable_78507ff9-352a-492e-8391-56d61067fdb1",
       "channel": "display-ad",
       "name": "Programmatic display ad (300x250)",
-      "currentRevisionId": "deliverablerevision_dc67546a-1ae8-4898-a7d2-639f219fd742"
+      "currentRevisionId": "deliverablerevision_04cb3401-cc71-477e-9c61-d6e0c7aa5ac3"
     },
     {
-      "id": "deliverable_2b3479b4-3092-4b28-aaff-4ed27d57e803",
+      "id": "deliverable_4aa24974-9d74-4988-9581-860361fd127d",
       "channel": "email",
       "name": "Launch announcement email",
-      "currentRevisionId": "deliverablerevision_bc00f66b-fcdd-4a07-9b06-ae2a8d9966c0"
+      "currentRevisionId": "deliverablerevision_d68cbb71-148b-4255-85f9-f42ce506d816"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "kind": "editable-source",
   "deliverable": {
-    "id": "deliverable_fd3a16e9-d527-4c89-b403-311b75951da4",
+    "id": "deliverable_78507ff9-352a-492e-8391-56d61067fdb1",
     "channel": "display-ad",
     "name": "Programmatic display ad (300x250)",
     "dependsOn": [
@@ -12,23 +12,27 @@
       {
         "type": "token",
         "path": "semantic.typography.heading.2"
+      },
+      {
+        "type": "messaging",
+        "field": "tagline"
       }
     ],
-    "currentRevisionId": "deliverablerevision_dc67546a-1ae8-4898-a7d2-639f219fd742"
+    "currentRevisionId": "deliverablerevision_04cb3401-cc71-477e-9c61-d6e0c7aa5ac3"
   },
   "currentRevision": {
-    "id": "deliverablerevision_dc67546a-1ae8-4898-a7d2-639f219fd742",
+    "id": "deliverablerevision_04cb3401-cc71-477e-9c61-d6e0c7aa5ac3",
     "status": "approved",
-    "basedOnBrandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
-    "createdAt": "2026-12-11T05:09:32.482Z",
+    "basedOnBrandVersionId": "brandversion_d33e8314-d8e0-477e-997b-ee898b5575ad",
+    "createdAt": "2026-12-12T03:21:18.799Z",
     "overrideIds": [
-      "override_ae3841da-c9f4-4a1c-a019-b36eb8365196",
-      "override_13e3dc94-0f56-409b-a483-18949ad0d080"
+      "override_1bbc3f4b-9df9-4762-986b-625a628a04a1",
+      "override_98e98dd9-0186-44cd-9e9a-de5a0b849fc6"
     ]
   },
   "intentionalOverrides": [
     {
-      "id": "override_ae3841da-c9f4-4a1c-a019-b36eb8365196",
+      "id": "override_1bbc3f4b-9df9-4762-986b-625a628a04a1",
       "target": {
         "type": "token",
         "path": "semantic.color.surface.default"
@@ -37,7 +41,7 @@
       "reason": "Needs a near-black background to read against the ad network’s product-screenshot template; the brand’s default light surface washed out next to it."
     },
     {
-      "id": "override_13e3dc94-0f56-409b-a483-18949ad0d080",
+      "id": "override_98e98dd9-0186-44cd-9e9a-de5a0b849fc6",
       "target": {
         "type": "token",
         "path": "semantic.color.text.primary"

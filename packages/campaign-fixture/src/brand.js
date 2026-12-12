@@ -65,7 +65,7 @@ export function buildNordlightBrand() {
   brand.versionIds.push(approvedVersion.id);
   brand.currentVersionId = approvedVersion.id;
 
-  // One application system: paid social needs a shorter headline than the
+  // Application system 1: paid social needs a shorter headline than the
   // brand's own recommended type-scale rule allows, so it takes a declared
   // exception instead of silently ignoring the rule.
   const paidSocialSystem = createApplicationSystem({
@@ -80,5 +80,26 @@ export function buildNordlightBrand() {
     ],
   });
 
-  return { brand, version: approvedVersion, identity, tokens, logo, rules, paidSocialSystem };
+  // Application system 2 (Phase 1A): programmatic display ads. Different
+  // channel constraint from paid social — here it's the light-theme
+  // PREFERENCE rule (rules[2]) that doesn't fit: the rule's own text
+  // carves out an exception for "out-of-home or dark-environment
+  // placement," and a 300x250 banner sitting inside an ad network's dark
+  // product-screenshot template is exactly that. This is the system-level
+  // policy counterpart to the display-ad deliverable's own content-level
+  // IntentionalOverride (campaign.js) — two different mechanisms
+  // independently justifying the same real-world deviation.
+  const programmaticDisplaySystem = createApplicationSystem({
+    brandId: brand.id,
+    brandVersionId: approvedVersion.id,
+    name: 'Programmatic Display',
+    ruleExceptions: [
+      {
+        ruleId: rules[2].id,
+        reason: 'Display placements render inside third-party ad network templates with dark product-screenshot surrounds — a dark-environment placement, which the rule itself exempts.',
+      },
+    ],
+  });
+
+  return { brand, version: approvedVersion, identity, tokens, logo, rules, paidSocialSystem, programmaticDisplaySystem };
 }

@@ -15,7 +15,7 @@ const THEME = 'light';
 // recorded as an IntentionalOverride, not a silent one-off hex edit.
 const DISPLAY_AD_OVERRIDE = { 'semantic.color.surface.default': '#0a0a0a', 'semantic.color.text.primary': '#f5f5f5' };
 
-export function buildLaunchCampaign({ brand, version, identity, tokens, logo, rules }) {
+export function buildLaunchCampaign({ brand, version, identity, tokens, logo, rules, programmaticDisplaySystem }) {
   // Phase 1A: the mandatory rule governing the primary mark's placement
   // (brand.js's rules[0]) — declared as a real dependency below on the one
   // deliverable that actually embeds the logo, so a rule revision can be
@@ -23,9 +23,14 @@ export function buildLaunchCampaign({ brand, version, identity, tokens, logo, ru
   const logoSafeAreaRule = rules[0];
   const project = createProject({ brandId: brand.id, name: 'Q1 Monitoring Launch' });
 
+  // Phase 1A: this campaign includes a display-ad deliverable, so it's
+  // associated with the Programmatic Display application system — the
+  // campaign-level mechanism that pulls in that system's rule exceptions
+  // (see docs/DECISIONS.md D13).
   const campaign = createCampaign({
     projectId: project.id,
     brandVersionId: version.id,
+    applicationSystemId: programmaticDisplaySystem.id,
     name: 'Flagship Monitoring Launch',
     brief: 'Introduce Nordlight’s new always-on infrastructure monitoring line to platform engineering teams at mid-size companies.',
   });

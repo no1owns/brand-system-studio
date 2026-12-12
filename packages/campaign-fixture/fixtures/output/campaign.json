@@ -1,19 +1,19 @@
 {
   "brand": {
-    "id": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
-    "schemaVersion": "0.1.0",
-    "createdAt": "2026-12-11T04:58:30.656Z",
+    "id": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
+    "schemaVersion": "0.2.0",
+    "createdAt": "2026-12-12T03:21:18.852Z",
     "name": "Nordlight Systems",
     "versionIds": [
-      "brandversion_83f9c226-0953-4cde-88e7-da585058715f"
+      "brandversion_145834b6-741c-4365-a882-00ad699b6495"
     ],
-    "currentVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f"
+    "currentVersionId": "brandversion_145834b6-741c-4365-a882-00ad699b6495"
   },
   "version": {
-    "id": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
-    "schemaVersion": "0.1.0",
-    "createdAt": "2026-12-11T04:58:30.657Z",
-    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "id": "brandversion_145834b6-741c-4365-a882-00ad699b6495",
+    "schemaVersion": "0.2.0",
+    "createdAt": "2026-12-12T03:21:18.853Z",
+    "brandId": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
     "versionNumber": 1,
     "status": "approved",
     "identity": {
@@ -1067,33 +1067,33 @@
       }
     },
     "ruleIds": [
-      "brandrule_27147e05-7165-453e-a12f-a02d62ce2e8f",
-      "brandrule_ae1ff375-50eb-4cf3-b030-d2db812eeca4",
-      "brandrule_86162292-1f71-46b0-9f51-a7aa0214e5f6"
+      "brandrule_60e4392d-0013-4849-a341-ab0663de0a1c",
+      "brandrule_b80f5de4-80e8-41f9-9d75-87a101b17c33",
+      "brandrule_647c854d-05c9-411b-a8d4-2151e8c50431"
     ],
     "assetIds": [
-      "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753"
+      "asset_b5403bdf-a6f3-4b6d-98c4-e473d95a9605"
     ],
-    "approval": "approval_a67ebc09-a90d-4691-ac05-63058b59fd64",
+    "approval": "approval_bcb33cab-f637-44b5-88ca-6e5ce90e32c5",
     "supersedes": null
   },
   "rules": [
     {
-      "id": "brandrule_27147e05-7165-453e-a12f-a02d62ce2e8f",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.657Z",
-      "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+      "id": "brandrule_60e4392d-0013-4849-a341-ab0663de0a1c",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.853Z",
+      "brandId": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
       "description": "Never place the primary mark over a busy photograph without a solid-color safe area behind it.",
       "severity": "mandatory",
       "appliesTo": [
-        "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753"
+        "asset_b5403bdf-a6f3-4b6d-98c4-e473d95a9605"
       ]
     },
     {
-      "id": "brandrule_ae1ff375-50eb-4cf3-b030-d2db812eeca4",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.657Z",
-      "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+      "id": "brandrule_b80f5de4-80e8-41f9-9d75-87a101b17c33",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.853Z",
+      "brandId": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
       "description": "Prefer the editorial type scale’s heading.1 size for hero headlines.",
       "severity": "recommended",
       "appliesTo": [
@@ -1101,10 +1101,10 @@
       ]
     },
     {
-      "id": "brandrule_86162292-1f71-46b0-9f51-a7aa0214e5f6",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.657Z",
-      "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+      "id": "brandrule_647c854d-05c9-411b-a8d4-2151e8c50431",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.853Z",
+      "brandId": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
       "description": "Default to the light theme for in-product and web surfaces unless the deliverable is an out-of-home or dark-environment placement.",
       "severity": "preference",
       "appliesTo": [
@@ -1113,10 +1113,10 @@
     }
   ],
   "logo": {
-    "id": "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753",
-    "schemaVersion": "0.1.0",
-    "createdAt": "2026-12-11T04:58:30.657Z",
-    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "id": "asset_b5403bdf-a6f3-4b6d-98c4-e473d95a9605",
+    "schemaVersion": "0.2.0",
+    "createdAt": "2026-12-12T03:21:18.853Z",
+    "brandId": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
     "name": "Primary mark",
     "kind": "logo",
     "fileRef": "packages/campaign-fixture/assets/nordlight-mark.svg",
@@ -1126,52 +1126,52 @@
     ]
   },
   "paidSocialSystem": {
-    "id": "applicationsystem_33254896-eb98-4739-9561-6828c0db032a",
-    "schemaVersion": "0.1.0",
-    "createdAt": "2026-12-11T04:58:30.657Z",
-    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
-    "brandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+    "id": "applicationsystem_50f9826a-15cb-4597-904f-22b716d68693",
+    "schemaVersion": "0.2.0",
+    "createdAt": "2026-12-12T03:21:18.853Z",
+    "brandId": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
+    "brandVersionId": "brandversion_145834b6-741c-4365-a882-00ad699b6495",
     "name": "Paid Social",
     "tokenOverrides": [],
     "ruleExceptions": [
       {
-        "ruleId": "brandrule_ae1ff375-50eb-4cf3-b030-d2db812eeca4",
+        "ruleId": "brandrule_b80f5de4-80e8-41f9-9d75-87a101b17c33",
         "reason": "Instagram and LinkedIn feed creative wraps a heading.1-sized headline to three lines on mobile; using heading.2 instead to keep it to two."
       }
     ]
   },
   "project": {
-    "id": "project_e69c2997-f4fa-4c8e-844c-07f60cf2c9a5",
-    "schemaVersion": "0.1.0",
-    "createdAt": "2026-12-11T04:58:30.657Z",
-    "brandId": "brand_fc6e34b0-9fe5-4209-b6e1-a5bf340f134a",
+    "id": "project_a8dd795d-cec4-4c63-8938-3e216341dd9d",
+    "schemaVersion": "0.2.0",
+    "createdAt": "2026-12-12T03:21:18.854Z",
+    "brandId": "brand_c7f37276-d635-4063-bba6-e12ee9928aaf",
     "name": "Q1 Monitoring Launch",
     "campaignIds": [
-      "campaign_412a9676-6800-4cee-a104-1cd961610914"
+      "campaign_3a113ef5-579f-4014-9852-9e514b0e434f"
     ]
   },
   "campaign": {
-    "id": "campaign_412a9676-6800-4cee-a104-1cd961610914",
-    "schemaVersion": "0.1.0",
-    "createdAt": "2026-12-11T04:58:30.657Z",
-    "projectId": "project_e69c2997-f4fa-4c8e-844c-07f60cf2c9a5",
-    "brandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
-    "applicationSystemId": null,
+    "id": "campaign_3a113ef5-579f-4014-9852-9e514b0e434f",
+    "schemaVersion": "0.2.0",
+    "createdAt": "2026-12-12T03:21:18.854Z",
+    "projectId": "project_a8dd795d-cec4-4c63-8938-3e216341dd9d",
+    "brandVersionId": "brandversion_145834b6-741c-4365-a882-00ad699b6495",
+    "applicationSystemId": "applicationsystem_84b0cf1c-4aed-4386-9447-bc7fe685b309",
     "name": "Flagship Monitoring Launch",
     "brief": "Introduce Nordlight’s new always-on infrastructure monitoring line to platform engineering teams at mid-size companies.",
     "deliverableIds": [
-      "deliverable_3a8bdcdb-44a5-4075-bf38-14cdba039794",
-      "deliverable_0dc3122a-e63b-4766-b6bc-628d447c4c8e",
-      "deliverable_c375c927-03f1-491d-830e-331ce0e3ea37",
-      "deliverable_6a89ddde-1b71-47b1-bb94-53aa83545c1c"
+      "deliverable_4ecbef8c-ef8d-4b7c-a3c2-e909ada12386",
+      "deliverable_40e0487e-7d09-4664-ba90-dca1e7233cc4",
+      "deliverable_99a8901d-b158-4d2e-8a8a-75ddc47b3cba",
+      "deliverable_75b4eb9d-c3ce-4ef9-a2cd-27ddf6fe2525"
     ]
   },
   "deliverables": [
     {
-      "id": "deliverable_3a8bdcdb-44a5-4075-bf38-14cdba039794",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.657Z",
-      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "id": "deliverable_4ecbef8c-ef8d-4b7c-a3c2-e909ada12386",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.854Z",
+      "campaignId": "campaign_3a113ef5-579f-4014-9852-9e514b0e434f",
       "channel": "landing-page",
       "name": "Launch landing page",
       "dependsOn": [
@@ -1189,19 +1189,35 @@
         },
         {
           "type": "asset",
-          "id": "asset_6ccdde6b-4dcb-4141-a31d-979fd0d11753"
+          "id": "asset_b5403bdf-a6f3-4b6d-98c4-e473d95a9605"
+        },
+        {
+          "type": "rule",
+          "id": "brandrule_60e4392d-0013-4849-a341-ab0663de0a1c"
+        },
+        {
+          "type": "messaging",
+          "field": "name"
+        },
+        {
+          "type": "messaging",
+          "field": "tagline"
+        },
+        {
+          "type": "messaging",
+          "field": "messagingPillars"
         }
       ],
       "revisionIds": [
-        "deliverablerevision_7ae29d9b-1f49-4462-a0d6-9c643c147d52"
+        "deliverablerevision_cdde2c83-0833-461c-a9fa-43067c68ea6d"
       ],
-      "currentRevisionId": "deliverablerevision_7ae29d9b-1f49-4462-a0d6-9c643c147d52"
+      "currentRevisionId": "deliverablerevision_cdde2c83-0833-461c-a9fa-43067c68ea6d"
     },
     {
-      "id": "deliverable_0dc3122a-e63b-4766-b6bc-628d447c4c8e",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.660Z",
-      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "id": "deliverable_40e0487e-7d09-4664-ba90-dca1e7233cc4",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.856Z",
+      "campaignId": "campaign_3a113ef5-579f-4014-9852-9e514b0e434f",
       "channel": "social",
       "name": "Organic social announcement graphic",
       "dependsOn": [
@@ -1216,18 +1232,26 @@
         {
           "type": "token",
           "path": "semantic.typography.heading.2"
+        },
+        {
+          "type": "messaging",
+          "field": "name"
+        },
+        {
+          "type": "messaging",
+          "field": "tagline"
         }
       ],
       "revisionIds": [
-        "deliverablerevision_29e00774-bd8a-42e2-b0c8-9af38929d31f"
+        "deliverablerevision_74d18a3f-5f34-403d-b6c1-9e94419a0073"
       ],
-      "currentRevisionId": "deliverablerevision_29e00774-bd8a-42e2-b0c8-9af38929d31f"
+      "currentRevisionId": "deliverablerevision_74d18a3f-5f34-403d-b6c1-9e94419a0073"
     },
     {
-      "id": "deliverable_c375c927-03f1-491d-830e-331ce0e3ea37",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.660Z",
-      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "id": "deliverable_99a8901d-b158-4d2e-8a8a-75ddc47b3cba",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.856Z",
+      "campaignId": "campaign_3a113ef5-579f-4014-9852-9e514b0e434f",
       "channel": "display-ad",
       "name": "Programmatic display ad (300x250)",
       "dependsOn": [
@@ -1238,18 +1262,22 @@
         {
           "type": "token",
           "path": "semantic.typography.heading.2"
+        },
+        {
+          "type": "messaging",
+          "field": "tagline"
         }
       ],
       "revisionIds": [
-        "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16"
+        "deliverablerevision_a9fd1e26-0af7-41eb-bb4d-4473ce984a44"
       ],
-      "currentRevisionId": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16"
+      "currentRevisionId": "deliverablerevision_a9fd1e26-0af7-41eb-bb4d-4473ce984a44"
     },
     {
-      "id": "deliverable_6a89ddde-1b71-47b1-bb94-53aa83545c1c",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.661Z",
-      "campaignId": "campaign_412a9676-6800-4cee-a104-1cd961610914",
+      "id": "deliverable_75b4eb9d-c3ce-4ef9-a2cd-27ddf6fe2525",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.857Z",
+      "campaignId": "campaign_3a113ef5-579f-4014-9852-9e514b0e434f",
       "channel": "email",
       "name": "Launch announcement email",
       "dependsOn": [
@@ -1264,85 +1292,93 @@
         {
           "type": "token",
           "path": "semantic.typography.body.default"
+        },
+        {
+          "type": "messaging",
+          "field": "tagline"
+        },
+        {
+          "type": "messaging",
+          "field": "messagingPillars"
         }
       ],
       "revisionIds": [
-        "deliverablerevision_7cf82b28-3196-43b9-a803-e84df6087cf9"
+        "deliverablerevision_a3789712-71c7-490f-a758-724dc8d5dd63"
       ],
-      "currentRevisionId": "deliverablerevision_7cf82b28-3196-43b9-a803-e84df6087cf9"
+      "currentRevisionId": "deliverablerevision_a3789712-71c7-490f-a758-724dc8d5dd63"
     }
   ],
   "revisions": [
     {
-      "id": "deliverablerevision_7ae29d9b-1f49-4462-a0d6-9c643c147d52",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.660Z",
-      "deliverableId": "deliverable_3a8bdcdb-44a5-4075-bf38-14cdba039794",
-      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "id": "deliverablerevision_cdde2c83-0833-461c-a9fa-43067c68ea6d",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.856Z",
+      "deliverableId": "deliverable_4ecbef8c-ef8d-4b7c-a3c2-e909ada12386",
+      "basedOnBrandVersionId": "brandversion_145834b6-741c-4365-a882-00ad699b6495",
       "revisionNumber": 1,
       "status": "approved",
       "content": {
         "html": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Nordlight Systems — Launch</title></head>\n<body style=\"margin:0;background:#ffffff;color:#1a1a19;font-family:Arial, Helvetica, sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0rem;\">\n  <main style=\"max-width:720px;margin:0 auto;padding:64px 24px;\">\n    <img src=\"packages/campaign-fixture/assets/nordlight-mark.svg\" alt=\"Nordlight Systems mark\" width=\"160\" height=\"40\" />\n    <h1 style=\"font-family:Fraunces, Georgia, serif;font-size:48.8px;font-weight:500;line-height:1.1;letter-spacing:-0.02rem;margin:32px 0 16px;color:#1a1a19;\">Infrastructure that stays boring on purpose.</h1>\n    <p style=\"color:#626160;\">reliability · transparency · operator-first</p>\n    <a href=\"#\" style=\"display:inline-block;margin-top:24px;padding:12px 24px;background:#b64e32;color:#ffffff;text-decoration:none;border-radius:6px;\">Get started</a>\n  </main>\n</body>\n</html>\n"
       },
       "overrideIds": [],
-      "approval": "approval_f5f0b0c8-f8f2-4447-bedd-6ddd772cdde1",
+      "approval": "approval_6a0eccd2-8d9e-4bb6-a1dc-b89301724ccb",
       "supersedes": null
     },
     {
-      "id": "deliverablerevision_29e00774-bd8a-42e2-b0c8-9af38929d31f",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.660Z",
-      "deliverableId": "deliverable_0dc3122a-e63b-4766-b6bc-628d447c4c8e",
-      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "id": "deliverablerevision_74d18a3f-5f34-403d-b6c1-9e94419a0073",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.856Z",
+      "deliverableId": "deliverable_40e0487e-7d09-4664-ba90-dca1e7233cc4",
+      "basedOnBrandVersionId": "brandversion_145834b6-741c-4365-a882-00ad699b6495",
       "revisionNumber": 1,
       "status": "approved",
       "content": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 1080\" width=\"1080\" height=\"1080\">\n  <rect width=\"1080\" height=\"1080\" fill=\"#ffffff\" />\n  <rect x=\"0\" y=\"0\" width=\"1080\" height=\"16\" fill=\"#b64e32\" />\n  <text x=\"80\" y=\"520\" font-family=\"Fraunces, Georgia, serif\" font-size=\"64\" font-weight=\"500\" fill=\"#1a1a19\">Infrastructure that stays boring on purpose.</text>\n  <text x=\"80\" y=\"600\" font-family=\"Fraunces, Georgia, serif\" font-size=\"28\" fill=\"#b64e32\">Nordlight Systems</text>\n</svg>\n"
       },
       "overrideIds": [],
-      "approval": "approval_0d70b9a9-63bd-48c0-bd92-2fe40077865a",
+      "approval": "approval_6bbb30a2-e8c5-4b4b-a803-fbe4817a1a65",
       "supersedes": null
     },
     {
-      "id": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.661Z",
-      "deliverableId": "deliverable_c375c927-03f1-491d-830e-331ce0e3ea37",
-      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "id": "deliverablerevision_a9fd1e26-0af7-41eb-bb4d-4473ce984a44",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.857Z",
+      "deliverableId": "deliverable_99a8901d-b158-4d2e-8a8a-75ddc47b3cba",
+      "basedOnBrandVersionId": "brandversion_145834b6-741c-4365-a882-00ad699b6495",
       "revisionNumber": 1,
       "status": "approved",
       "content": {
         "html": "<!doctype html>\n<html><head><meta charset=\"utf-8\"></head>\n<body style=\"margin:0;width:300px;height:250px;overflow:hidden;background:#0a0a0a;font-family:Fraunces, Georgia, serif;font-size:31.3px;font-weight:500;line-height:1.1;letter-spacing:0rem;\">\n  <div style=\"padding:20px;color:#f5f5f5;\">\n    <p style=\"margin:0 0 12px;\">Infrastructure that stays boring on purpose.</p>\n    <a href=\"#\" style=\"display:inline-block;padding:8px 16px;background:#b64e32;color:#0a0a0a;text-decoration:none;border-radius:4px;font-size:14px;\">Learn more</a>\n  </div>\n</body></html>\n"
       },
       "overrideIds": [
-        "override_bce27a80-52b7-4894-b707-f608e0a72a35",
-        "override_70756a7c-b020-4e06-ad9c-cb83f000a587"
+        "override_e526775c-da7d-418c-9ecc-90c614718d4f",
+        "override_1ba53adb-ff8f-4bf6-bc0a-850548aae42e"
       ],
-      "approval": "approval_eb19cbe9-5cc5-4256-ad5b-3815ba0d46c9",
+      "approval": "approval_ae737234-f82b-4167-8cc9-12203ceff1de",
       "supersedes": null
     },
     {
-      "id": "deliverablerevision_7cf82b28-3196-43b9-a803-e84df6087cf9",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.662Z",
-      "deliverableId": "deliverable_6a89ddde-1b71-47b1-bb94-53aa83545c1c",
-      "basedOnBrandVersionId": "brandversion_83f9c226-0953-4cde-88e7-da585058715f",
+      "id": "deliverablerevision_a3789712-71c7-490f-a758-724dc8d5dd63",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.858Z",
+      "deliverableId": "deliverable_75b4eb9d-c3ce-4ef9-a2cd-27ddf6fe2525",
+      "basedOnBrandVersionId": "brandversion_145834b6-741c-4365-a882-00ad699b6495",
       "revisionNumber": 1,
       "status": "approved",
       "content": {
         "html": "<!doctype html>\n<html><body style=\"margin:0;background:#ffffff;\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td align=\"center\">\n<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-family:Arial, Helvetica, sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0rem;\">\n<tr><td style=\"padding:32px 24px;color:#1a1a19;\">\n<p>Infrastructure that stays boring on purpose.</p>\n<p style=\"color:#626160;\">reliability · transparency · operator-first</p>\n<a href=\"#\" style=\"color:#b64e32;\">Read the announcement &rarr;</a>\n</td></tr>\n</table>\n</td></tr></table>\n</body></html>\n"
       },
       "overrideIds": [],
-      "approval": "approval_6acf7dfe-8780-4935-bab7-0cf676536061",
+      "approval": "approval_101f2b76-bf30-4f96-bc64-a0d58d75468e",
       "supersedes": null
     }
   ],
   "overrides": [
     {
-      "id": "override_bce27a80-52b7-4894-b707-f608e0a72a35",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.661Z",
-      "deliverableRevisionId": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16",
+      "id": "override_e526775c-da7d-418c-9ecc-90c614718d4f",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.857Z",
+      "deliverableRevisionId": "deliverablerevision_a9fd1e26-0af7-41eb-bb4d-4473ce984a44",
       "target": {
         "type": "token",
         "path": "semantic.color.surface.default"
@@ -1351,10 +1387,10 @@
       "reason": "Needs a near-black background to read against the ad network’s product-screenshot template; the brand’s default light surface washed out next to it."
     },
     {
-      "id": "override_70756a7c-b020-4e06-ad9c-cb83f000a587",
-      "schemaVersion": "0.1.0",
-      "createdAt": "2026-12-11T04:58:30.661Z",
-      "deliverableRevisionId": "deliverablerevision_e904c408-7d37-4078-97a7-20e248a51b16",
+      "id": "override_1ba53adb-ff8f-4bf6-bc0a-850548aae42e",
+      "schemaVersion": "0.2.0",
+      "createdAt": "2026-12-12T03:21:18.857Z",
+      "deliverableRevisionId": "deliverablerevision_a9fd1e26-0af7-41eb-bb4d-4473ce984a44",
       "target": {
         "type": "token",
         "path": "semantic.color.text.primary"

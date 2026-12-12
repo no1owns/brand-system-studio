@@ -1,7 +1,7 @@
 {
   "kind": "editable-source",
   "deliverable": {
-    "id": "deliverable_66a495bd-980c-4723-bcd5-739f5da02872",
+    "id": "deliverable_34e3f0eb-21e0-4b00-9c52-b97cedb3fac6",
     "channel": "landing-page",
     "name": "Launch landing page",
     "dependsOn": [
@@ -19,16 +19,32 @@
       },
       {
         "type": "asset",
-        "id": "asset_0c3ab299-1c33-42b1-bec3-ce7a91450857"
+        "id": "asset_13e9e3a3-fe04-44e2-a234-ddf798539b23"
+      },
+      {
+        "type": "rule",
+        "id": "brandrule_aaf208bd-e39f-49d7-a550-90eebd49abcf"
+      },
+      {
+        "type": "messaging",
+        "field": "name"
+      },
+      {
+        "type": "messaging",
+        "field": "tagline"
+      },
+      {
+        "type": "messaging",
+        "field": "messagingPillars"
       }
     ],
-    "currentRevisionId": "deliverablerevision_548d8f24-2c2c-4823-9264-b91d4398be06"
+    "currentRevisionId": "deliverablerevision_4d59b17f-5e0c-48f7-99af-01bd89a27d78"
   },
   "currentRevision": {
-    "id": "deliverablerevision_548d8f24-2c2c-4823-9264-b91d4398be06",
+    "id": "deliverablerevision_4d59b17f-5e0c-48f7-99af-01bd89a27d78",
     "status": "approved",
-    "basedOnBrandVersionId": "brandversion_f8b196f4-95d8-45bc-bbea-cb76e1e2f0a6",
-    "createdAt": "2026-12-11T05:09:32.481Z",
+    "basedOnBrandVersionId": "brandversion_d33e8314-d8e0-477e-997b-ee898b5575ad",
+    "createdAt": "2026-12-12T03:21:18.798Z",
     "overrideIds": []
   },
   "intentionalOverrides": []
