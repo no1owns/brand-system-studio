@@ -392,3 +392,42 @@ Phase 0's "unverified" — but **compatibility with any specific external tool r
 untested and is not claimed**. That gap is unchanged from Phase 0 and is not a Phase 1A
 regression; it's a standing limitation of this environment, named here so it isn't
 conflated with the spec-conformance work that WAS done.
+
+## Root regression command (1A's own acceptance gate: "no duplicated source, typed dependency tests")
+
+A single command, run from the repo root, exercises every package in the workspace:
+
+```sh
+npm install   # first time only, or after adding a package
+npm test      # runs every workspace package's own `test` script
+```
+
+`npm test`'s root script is `npm test --workspaces --if-present` (`package.json`) —
+`--if-present` so a future package without its own `test` script doesn't fail the whole
+run; every package added so far does have one. The command's own exit code is 0 only if
+every workspace's own `node --test` run exits 0 — a single failing test anywhere fails the
+root command, which is what makes this usable as a real regression gate, not just a runner.
+
+**Full, final count, this command's actual output, run last in Phase 1A (after every other
+1A task above):**
+
+| Package | Tests | Phase 0 baseline | Phase 1A additions |
+| --- | --- | --- | --- |
+| `token-engine` | 97 | 96 | +1 (D15: DTCG `none`-keyword fix) |
+| `brand-model` | 22 | 18 | +4 (D13: `applicationSystems.test.mjs`) |
+| `campaign-fixture` | 7 | 6 | +1 (D13: real-fixture non-leak proof) |
+| `renderers` | 5 | — (new package, D11) | +5 (extracted from `campaign-fixture`, which had no dedicated renderer tests of its own before — these 5 are net-new coverage, not a duplicate count) |
+| `change-impact` | 9 | 5 | +4 (D12: asset/rule/messaging/missing-reference) |
+| `portability` | 5 | 5 | 0 (unchanged — still passes against the extended fixture) |
+| `persistence` | 12 | — (new package, D14) | +12 |
+| **Total** | **157** | **130** | **+27** |
+
+No Phase 0 test was deleted, skipped, or weakened to make Phase 1A's refactors pass — every
+original assertion still runs (via updated, but behavior-identical, import paths after the
+workspace consolidation, D10/D11). **This satisfies 1A's own acceptance bullet verbatim:
+"Root regression command must include original 130 tests or documented equivalent coverage
+plus new tests. Reference suite is separate and documented, not falsely counted as product
+tests."** (The `experiments/design-studio-brand-foundation-module/` snapshot's own
+reference-platform test suite, from Phase 0 Step E, is explicitly excluded from this
+count — it is not part of the npm workspace and was never claimed as this repo's own
+product tests; see `docs/HANDOFF.md`.)
