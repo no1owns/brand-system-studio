@@ -83,3 +83,132 @@ In other words: the hard, differentiating part of this platform — the canonica
 **Option C (adopt a different reference architecture) is not recommended on current evidence.** Nothing in Phase 0 surfaced a concrete deficiency in Design Studio that another platform would specifically solve — no stop condition was hit, no feature proved structurally unsupportable. Choosing Option C now would mean abandoning a working, tested integration (Step E) in favor of an unevaluated alternative, without a specific reason found in this feasibility check to do so. If a specific competing platform is a live candidate, it deserves its own Step-B-style baseline run before being weighed seriously — that work hasn't been done and shouldn't be assumed.
 
 **Recommended next step, concretely:** proceed as if Option B is the default — keep building on the shell-agnostic packages (`token-engine`, `brand-model`, `change-impact`, `portability`) as the real product substance — while leaving the Step E Brand Foundation module in place as a working proof that Design Studio remains available as *one* possible front-end, not the only one, pending a decision on solving the vendoring gap (D6) if Option A is chosen later. This keeps the architecture-defining decision (which the brief itself flags as a stop condition — "a choice that would materially change product direction") genuinely open for the owner, rather than foreclosed by an implementation detail of how Phase 0 happened to be built.
+
+---
+
+# Phase 1A handoff
+
+**Owner approved Option B.** This section covers `phase-1/workspace`'s 1A — "core
+consolidation" — only. Per `docs/phase-1-handoff.md`'s own instruction, this is a handoff
+at the 1A → 1B boundary: 1B (product design) is being explored separately, in Figma, by the
+owner's design process, not built here. Nothing below is a UI decision; everything is an
+engineering fact the Figma work can be grounded in.
+
+## What 1A actually delivered
+
+Seven packages, one npm workspace, **157 passing tests** (130 Phase 0 baseline + 27 new),
+one root command (`npm install && npm test`):
+
+| Package | Tests | New in 1A |
+| --- | --- | --- |
+| `token-engine` | 97 | DTCG spec verified against the real published text for the first time (D15); one real bug fixed (the `none` color-component keyword) |
+| `brand-model` | 22 | `'messaging'` as a 4th `Dependency` type, schema `0.1.0→0.2.0` (D12); `effectiveRulesForSystem` rule-inheritance/exception resolution (D13) |
+| `renderers` | 5 | New package — extracted from `campaign-fixture` so reusable rendering logic isn't trapped inside a "fixture" package (D11) |
+| `campaign-fixture` | 7 | A second real `ApplicationSystem` ("Programmatic Display") with its own, different rule exception (D13) |
+| `change-impact` | 9 | Generalized beyond tokens to rule/asset/messaging references; rule changes now produce a `reviewFlag` instead of an auto-regenerated proposal (D12) |
+| `portability` | 5 | Unchanged — still passes against the extended fixture and bumped schema |
+| `persistence` | 12 | New package — a persistence contract + local file-backed store: atomic writes, optimistic-concurrency conflict checks, schema migration on read, safe relative asset paths, export/import, partial-corruption recovery (D14) |
+
+Full command-by-command evidence for every line above is in `docs/VALIDATION.md`; the
+reasoning behind every design choice is in `docs/DECISIONS.md` D10–D15. `docs/WORKLOG.md`
+has the Phase 1A inventory (exact cross-package import graph, the one real "app importing
+from a fixture" violation found and fixed).
+
+## Changed files, at a glance
+
+- **New packages:** `packages/renderers/`, `packages/persistence/`.
+- **New root files:** `package.json`, `package-lock.json`, `.gitignore`, a real `README.md`
+  (was a one-line stub).
+- **Every existing package** gained a `src/index.js` barrel + `"exports"` field (D10) and
+  real `dependencies`/`devDependencies` entries reflecting its actual import graph.
+- **`campaign-fixture/src/{brand,campaign}.js`**: a second `ApplicationSystem`; extended
+  `dependsOn` arrays on all four deliverables (rule/asset/messaging, not just token); the
+  existing campaign now carries `applicationSystemId`.
+- **`brand-model/src/schema.js`**: `SCHEMA_VERSION` `0.1.0→0.2.0`; new `applicationSystems.js`.
+- **`token-engine/src/tokens/schema.js`**: the `none`-keyword fix, and an updated,
+  now-verified provenance comment (replacing Phase 0's "unverified, network blocked" note).
+- **`change-impact/src/impact.js`**: `proposeRevisionsForChange` now returns
+  `{ proposals, reviewFlags }` (was a bare array) — a breaking signature change from Phase
+  0, updated everywhere it's called in this repo.
+
+## Open issues / known gaps, consolidated (none hidden, each named once already in its own README/decision)
+
+- **No root `LICENSE` file** for this repo as a whole (WORKLOG.md, Phase 1A inventory) —
+  every package self-declares MIT, but the repo-level choice hasn't been made by the owner.
+  Flagged, not resolved, per the licensing stop condition.
+- **`brand-model` has no archive/soft-delete lifecycle.** `change-impact`'s
+  `findUnresolvableDependencies` and `persistence`'s whole design are both narrower than a
+  full archive model as a result — documented as a deliberate scope choice in D12/D14, not
+  silently worked around.
+- **`change-impact` has no "template" dependency type** (no entity represents a template
+  yet) and doesn't model `BrandRule`/`Asset` dependencies beyond direct declaration (no
+  transitive rule/asset graph the way tokens have one via aliasing).
+- **`portability` only makes one channel (`landing-page`) a fully self-contained export**;
+  the other three live as editable-source records, not separately re-exported files (D9,
+  Phase 0, unchanged).
+- **`persistence` has no multi-process locking** — the `expectedRev` check is a logical
+  guard, not a filesystem-level one; fine for local, single-session use, a real gap for any
+  future multi-user scenario.
+- **`token-engine`'s DTCG conformance gaps**, the full list newly discovered and
+  specifically named in this phase: `cubicBezier`/`duration`/`gradient`/`transition`/
+  `strokeStyle` types not modeled; `$ref`/`$extends`/`$root`/`$deprecated`/`$schema` not
+  supported; color component range-checking is sRGB-only; typography's `letterSpacing`
+  requiredness is ambiguously resolved. See `docs/VALIDATION.md`'s DTCG section for the
+  full table.
+- **External tool (Figma, Tokens Studio) compatibility remains entirely untested** — this
+  environment has no access to either. Unchanged from Phase 0, not a 1A regression.
+- **Resolved since Phase 0:** the "two application systems" deviation Phase 0's own
+  HANDOFF flagged against `phase-0.md`'s acceptance checklist is now closed — 1A built a
+  real second system (D13), not a synthetic one.
+
+## Recommended UX/design constraints for the Figma exploration
+
+Not a design direction — the engineering facts a design should be able to represent
+truthfully, grounded in what's actually built and tested, not aspirational:
+
+1. **Revision status must be visible and distinct from "editing."** Every `Deliverable`'s
+   current content is a `DeliverableRevision` with a `draft`/`proposed`/`approved` status.
+   An approved revision is immutable (`brand-model`'s core guarantee) — "editing" an
+   approved deliverable must read, visually, as *creating a new proposed revision*, not as
+   modifying the approved one in place. A design that shows an approved deliverable as
+   directly, silently editable misrepresents what the system actually does.
+2. **A rule-triggered impact must look different from a token/asset/messaging-triggered
+   one.** `change-impact` deliberately never auto-regenerates content from a rule change —
+   it produces a review flag instead (D12). The UI needs two visually distinct outcomes for
+   "something changed upstream": an auto-proposed new revision (inspect → accept/reject) vs.
+   a flagged-for-review item with no proposed content yet (someone has to actually look at
+   the deliverable and decide).
+3. **Intentional overrides need their own visible affordance, with a required reason.**
+   `IntentionalOverride` is a first-class entity, not a hidden hex-edit — `campaign-fixture`'s
+   display ad shows the real pattern (two recorded overrides, each with a reason string). A
+   design that lets someone silently deviate from brand tokens without recording why
+   contradicts what's actually modeled and tested.
+4. **Application systems show both inherited AND excepted rules, with the exception's
+   reason.** `effectiveRulesForSystem` (D13) exists specifically to answer "what rules
+   apply to this channel, and which ones doesn't it follow, and why" — a design for the
+   application-system screen should have a place for both halves of that answer, not just a
+   flat rule list.
+5. **Dependency types should be visible during change-impact review, not just "this is
+   affected."** A deliverable's `dependsOn` is typed (token/rule/asset/messaging) — the demo
+   output (`change-impact/scripts/demo.mjs`) already shows *which* declared dependency was
+   hit (e.g. "via `semantic.color.action.primary`"). The review UI should be able to show
+   that same specificity, not just a bare list of affected deliverables.
+6. **Export/handoff screens need the same four-kind labeling `portability` already uses**:
+   editable-source / rendered / preview / instructions, plus an explicit, visible
+   "production-ready: no" state (never silently implied as ready). This isn't a new
+   requirement to invent — it's already built, tested, and working in
+   `packages/portability`; the UI should expose it honestly, not reinvent a different
+   vocabulary for the same distinction.
+7. **Use the real domain vocabulary** — Brand, Brand Version, Application System, Campaign,
+   Deliverable, Revision, Rule, Override, not generic "project/file/version" developer
+   terms — per `docs/phase-1.md` 1B's own explicit instruction.
+8. **A conflicting write needs a visible resolution path, not a silent overwrite or a raw
+   error.** `persistence`'s `put()` rejects a stale `expectedRev` (D14) — if 1C's workspace
+   ever allows concurrent edits (even just two browser tabs), the design needs to account
+   for "someone else changed this since you loaded it," not assume it can't happen.
+
+## Status
+
+1A complete. 1B (product design) is being explored separately in Figma by the owner; 1C
+(functional workspace) does not begin until that direction is approved, per
+`docs/phase-1.md`'s own acceptance gate ("1B: owner explicitly approves UX direction").

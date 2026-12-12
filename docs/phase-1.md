@@ -27,4 +27,20 @@ Update docs/DECISIONS.md, WORKLOG.md, VALIDATION.md and HANDOFF.md with concrete
 1A: reproducible install/test, no duplicated source, typed dependency tests for tokens/assets/rules, two systems, persistence contract and negative tests. 1B: owner explicitly approves UX direction. 1C/1D: real browser workflows, no fake controls, persisted reload, approved revisions remain unchanged, meaningful export and documented limitations. Ask before paid services, real client assets, external writes, licensing changes, major scope changes, merge or deploy.
 
 ## Status
-Planning only; Phase 1 implementation and runtime verification not yet performed.
+**1A complete.** All seven bullets above implemented and verified on `phase-1/workspace`:
+single npm workspace with explicit local deps (`npm install && npm test`, 157/157, up
+from Phase 0's 130); `renderers` extracted from `campaign-fixture` to fix the one real
+"app imports from fixture" violation found; `change-impact` generalized to typed
+token/rule/asset/messaging references with rule changes producing a review flag instead
+of an auto-regenerated proposal; a second real `ApplicationSystem` with tested,
+non-leaking rule inheritance/exceptions; a persistence contract + local file-backed store
+(atomic writes, conflict checks, migration, safe asset paths, export/import, corruption
+recovery); the DTCG color/dimension/fontWeight/alias shapes verified against the real
+published spec text for the first time (one real bug fixed — the `none` color-component
+keyword — everything else found documented, not fixed, per the "actual consumers exist"
+guidance). Full evidence: `docs/VALIDATION.md`. Decisions and rationale: `docs/DECISIONS.md`
+D10–D15. Full 1A handoff, open issues, and recommended UX/design constraints for the
+Figma exploration: `docs/HANDOFF.md`'s "Phase 1A handoff" section.
+
+**1B is in progress separately** — product design exploration in Figma, outside this repo.
+1C does not begin until the owner approves a direction, per this doc's own acceptance gate.
