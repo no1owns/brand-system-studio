@@ -4,11 +4,19 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Phase 0, Step F: a fictional brand and one four-deliverable campaign, built on token-engine and brand-model, used again by Step G's change-impact demo and Step H's portability export.",
+  "description": "Phase 0, Step F: a fictional brand and one four-deliverable campaign, built on token-engine, brand-model, and renderers, used again by Step G's change-impact demo and Step H's portability export.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "test": "node --test tests/*.test.mjs"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@brand-system-studio/token-engine": "^0.1.0",
+    "@brand-system-studio/brand-model": "^0.1.0",
+    "@brand-system-studio/renderers": "^0.1.0"
+  },
   "devDependencies": {}
 }

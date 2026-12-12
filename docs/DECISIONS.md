@@ -85,3 +85,58 @@ handle binary entries is a small, mechanical change, but Phase 0's guardrail aga
 until a real need for a mixed text/binary archive exists. Both gaps are recorded in
 `packages/portability/README.md` and `docs/HANDOFF.md` as concrete, named scope items for
 whichever option is chosen — not silently dropped.
+
+## Phase 1A
+
+## D10: npm workspaces, not pnpm, for the new workspace tooling
+
+Decision: use plain npm workspaces (built into the ambient npm 10.9.9) for the Phase 1A
+workspace root, with each package's cross-package dependency expressed as an ordinary
+`dependencies`/`devDependencies` entry (`"@brand-system-studio/token-engine": "^0.1.0"`)
+resolved by npm into a `node_modules` symlink — not pnpm's `workspace:` protocol, and not
+Design Studio's pnpm 12 / Node 24 toolchain.
+
+Rationale: 1A's own text says "choose tooling after inspecting actual manifests." All six
+packages are plain ESM (`"type": "module"`) with zero third-party dependencies and already
+use Node's built-in test runner — there is nothing pnpm's stricter dependency isolation or
+content-addressable store would buy here that npm workspaces doesn't already provide for a
+workspace this small. Critically, the phase-1-handoff explicitly says "do not adopt Design
+Studio as runtime dependency" — so there's no reason to carry forward Phase 0's D3 toolchain
+workaround (`/opt/node24` + corepack-activated pnpm 12.0.0), which existed only to satisfy
+Design Studio's own `engines` pin. npm workspaces work with the environment's ambient
+toolchain with zero extra setup, which is the more reproducible choice for "reproducible
+root commands": `npm install && npm test` needs nothing beyond what's already present.
+
+Each package also gets an explicit `"exports": {".": "./src/index.js"}` field and a
+`src/index.js` barrel enumerating its real public API by name (not `export *`, to avoid an
+actual collision found while auditing: `token-engine/src/tokens/migrate.js` and
+`state/historyReducer.js` both export a binding named `PROJECT_SCHEMA_VERSION`, and
+`token-engine`'s own `historyReducer.js` has a `validateProject` whose meaning — validate a
+*token project document* — collides in name, though not in purpose, with `brand-model`'s
+`validateProject`, which validates a `Project` *entity*; the barrel re-exports the latter as
+`validateHistoryProject` to avoid that confusion for any future consumer that imports both).
+The `exports` field means a deep import like `@brand-system-studio/token-engine/src/tokens/project.js`
+now fails from another workspace package — intentional: it forces every cross-package
+reference through the one reviewed, enumerated surface.
+
+**Verified, not assumed:** `npm install` from the repo root created real symlinks under
+`node_modules/@brand-system-studio/*` for all six packages; `npm test --workspaces --if-present`
+from the root runs all six packages' suites in one command (135/135 passing — see
+`docs/VALIDATION.md`'s Phase 1A section).
+
+## D11: extract renderAdapters.js into its own `renderers` package
+
+Decision: move `campaign-fixture/src/renderAdapters.js` into a new package,
+`packages/renderers`, unchanged in logic (only its token-engine import switched to the new
+barrel). `campaign-fixture` now imports `renderLandingPage`/etc. from `@brand-system-studio/renderers`
+instead of a local relative file; so does `portability/src/buildContextPackage.js`.
+
+Rationale: Phase 1A's inventory (`docs/WORKLOG.md`) found this was the one real violation
+of "no app imports from tests or generated fixtures" — `renderAdapters.js` isn't actually
+fixture data (every value it embeds is a function parameter), but it lived inside the
+fixture package, so `portability`'s production `src/` code had to import from a package
+named "fixture" to get ordinary rendering logic. `packages/renderers/tests/renderAdapters.test.mjs`
+proves the extraction is real, not just organizational: every test builds a generic,
+non-Nordlight brand ("Acme Freight"), and the package's `package.json` depends on nothing
+but `token-engine` — there is no path, direct or transitive, from `renderers` back to
+`campaign-fixture`.

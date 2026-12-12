@@ -3,10 +3,9 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { buildNordlightBrand } from '../../campaign-fixture/src/brand.js';
-import { buildLaunchCampaign } from '../../campaign-fixture/src/campaign.js';
-import { buildContextPackage } from '../src/buildContextPackage.js';
-import { createZip } from '../../token-engine/src/export/zip.js';
+import { buildNordlightBrand, buildLaunchCampaign } from '@brand-system-studio/campaign-fixture';
+import { createZip } from '@brand-system-studio/token-engine';
+import { buildContextPackage } from '../src/index.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // packages/portability/tests -> repo root is three levels up.

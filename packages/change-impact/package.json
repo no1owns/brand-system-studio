@@ -5,10 +5,20 @@
   "type": "module",
   "license": "MIT",
   "description": "Phase 0, Step G: deterministic (not AI-inferred) dependency tracking from a changed token/rule/asset to the deliverables that depend on it, proposing new revisions while preserving approved originals and intentional overrides.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
   "scripts": {
     "demo": "node scripts/demo.mjs",
     "test": "node --test tests/*.test.mjs"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@brand-system-studio/token-engine": "^0.1.0",
+    "@brand-system-studio/brand-model": "^0.1.0"
+  },
+  "devDependencies": {
+    "@brand-system-studio/campaign-fixture": "^0.1.0",
+    "@brand-system-studio/renderers": "^0.1.0"
+  }
 }

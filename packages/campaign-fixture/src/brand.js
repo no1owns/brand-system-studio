@@ -2,11 +2,11 @@
 // monitoring, invented for this feasibility check, no real brand or client
 // is involved). Built on the real token-engine and brand-model packages, not
 // hand-typed JSON, so this is the same path a real brand onboarding would use.
-import { buildSystem, SEED_PRESETS } from '../../token-engine/src/tokens/defaults.js';
+import { buildSystem, SEED_PRESETS } from '@brand-system-studio/token-engine';
 import {
   createBrand, createBrandVersion, createBrandRule, createAsset, createApplicationSystem,
-} from '../../brand-model/src/entities.js';
-import { approveBrandVersion } from '../../brand-model/src/lifecycle.js';
+  approveBrandVersion,
+} from '@brand-system-studio/brand-model';
 
 export function buildNordlightBrand() {
   const brand = createBrand({ name: 'Nordlight Systems' });

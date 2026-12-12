@@ -1,0 +1,13 @@
+{
+  "name": "brand-system-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 1A workspace root. See docs/phase-1.md for scope and docs/DECISIONS.md D10 for why npm workspaces was chosen over pnpm/yarn here.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present"
+  }
+}

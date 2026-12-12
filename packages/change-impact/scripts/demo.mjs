@@ -2,12 +2,10 @@
 // report — this is "inspection before acceptance": proposals are printed,
 // never auto-approved. A real workspace UI would show this as a review
 // screen; nothing here accepts a proposal on the brand's behalf.
-import { buildNordlightBrand } from '../../campaign-fixture/src/brand.js';
-import { buildLaunchCampaign } from '../../campaign-fixture/src/campaign.js';
-import { renderDeliverable } from '../../campaign-fixture/src/renderAdapters.js';
-import { resolveToken } from '../../token-engine/src/tokens/project.js';
-import { colorToCss } from '../../token-engine/src/tokens/serialize.js';
-import { computeAffected, findImpactedDeliverables, proposeRevisionsForChange } from '../src/impact.js';
+import { buildNordlightBrand, buildLaunchCampaign } from '@brand-system-studio/campaign-fixture';
+import { renderDeliverable } from '@brand-system-studio/renderers';
+import { resolveToken, colorToCss } from '@brand-system-studio/token-engine';
+import { computeAffected, findImpactedDeliverables, proposeRevisionsForChange } from '../src/index.js';
 
 function changeToken(system, path, newHex) {
   const next = JSON.parse(JSON.stringify(system));

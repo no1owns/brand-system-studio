@@ -1,14 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildNordlightBrand } from '../src/brand.js';
-import { buildLaunchCampaign } from '../src/campaign.js';
-import { resolveToken } from '../../token-engine/src/tokens/project.js';
-import { colorToCss } from '../../token-engine/src/tokens/serialize.js';
+import { buildNordlightBrand, buildLaunchCampaign } from '../src/index.js';
+import { resolveToken, colorToCss } from '@brand-system-studio/token-engine';
 import {
   validateBrand, validateBrandVersion, validateAsset, validateBrandRule, validateApplicationSystem,
   validateProject, validateCampaign, validateDeliverable, validateDeliverableRevision, validateIntentionalOverride,
-} from '../../brand-model/src/schema.js';
+} from '@brand-system-studio/brand-model';
 
 test('buildNordlightBrand produces a fully valid, approved brand', () => {
   const { brand, version, rules, logo, paidSocialSystem } = buildNordlightBrand();
@@ -70,7 +68,7 @@ test('the landing page render embeds the SAME resolved color the token system cu
   // Prove this isn't coincidental: mutate the token system and re-render — the embedded color must change to match.
   const brandResult2 = buildNordlightBrand();
   brandResult2.tokens.primitive.color.brand['600'].$value = { colorSpace: 'srgb', components: [0, 0, 0], alpha: 1, hex: '#000000' };
-  const { renderLandingPage } = await import('../src/renderAdapters.js');
+  const { renderLandingPage } = await import('@brand-system-studio/renderers');
   const rerendered = renderLandingPage(brandResult2.tokens, 'light', brandResult2.identity, { logoRef: brandResult2.logo.fileRef });
   assert.ok(rerendered.includes('#000000'), 'changing the underlying token must change the rendered output');
   assert.ok(!rerendered.includes(liveAction), 'the rendered output must not still show the old color after the token changed');

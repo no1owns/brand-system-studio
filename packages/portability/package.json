@@ -5,10 +5,19 @@
   "type": "module",
   "license": "MIT",
   "description": "Phase 0, Step H: a self-describing, portable brand+campaign context package (editable source, rendered exports, a human-review preview, and agent-readable instructions), built from the canonical brand-model and token-engine data — not a bespoke export format.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "test": "node --test tests/*.test.mjs"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@brand-system-studio/token-engine": "^0.1.0",
+    "@brand-system-studio/renderers": "^0.1.0"
+  },
+  "devDependencies": {
+    "@brand-system-studio/campaign-fixture": "^0.1.0"
+  }
 }

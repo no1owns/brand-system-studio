@@ -3,8 +3,7 @@
 // token/rule/asset to the deliverables that depend on it, proposing new
 // revisions while leaving approved originals and intentional overrides
 // exactly as they were, for a human to inspect before accepting.
-import { reviseDeliverableRevision } from '../../brand-model/src/lifecycle.js';
-import { createIntentionalOverride } from '../../brand-model/src/entities.js';
+import { reviseDeliverableRevision, createIntentionalOverride } from '@brand-system-studio/brand-model';
 import { buildAliasGraph, transitivelyAffected } from './aliasGraph.js';
 
 // Which of a deliverable's declared dependencies are hit by this change.

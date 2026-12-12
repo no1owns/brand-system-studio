@@ -4,8 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildNordlightBrand } from '../src/brand.js';
-import { buildLaunchCampaign } from '../src/campaign.js';
+import { buildNordlightBrand, buildLaunchCampaign } from '../src/index.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(here, '..', 'fixtures', 'output');

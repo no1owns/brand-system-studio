@@ -1,13 +1,12 @@
 // Phase 0, Step F: one project, one campaign, four connected deliverables —
 // each a render, not a hand-duplicated screenshot, of the same brand
-// reference (see renderAdapters.js) — plus one recorded intentional
-// override on the display ad.
+// reference (see @brand-system-studio/renderers) — plus one recorded
+// intentional override on the display ad.
 import {
   createProject, createCampaign, createDeliverable, createDeliverableRevision,
-  createIntentionalOverride,
-} from '../../brand-model/src/entities.js';
-import { approveDeliverableRevision } from '../../brand-model/src/lifecycle.js';
-import { renderLandingPage, renderSocialGraphic, renderDisplayAd, renderEmail } from './renderAdapters.js';
+  createIntentionalOverride, approveDeliverableRevision,
+} from '@brand-system-studio/brand-model';
+import { renderLandingPage, renderSocialGraphic, renderDisplayAd, renderEmail } from '@brand-system-studio/renderers';
 
 const THEME = 'light';
 // A deliberate creative exception: the display ad's background needs to be

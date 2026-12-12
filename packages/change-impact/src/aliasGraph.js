@@ -3,9 +3,7 @@
 // alias string {A} (tokens/resolve.js's own alias syntax), walked
 // transitively so a change to a primitive also flags every semantic/
 // component token that ultimately resolves through it.
-import { flatten, parseAlias } from '../../token-engine/src/tokens/resolve.js';
-import { mergeForTheme } from '../../token-engine/src/tokens/project.js';
-import { COMPOSITE_TYPES } from '../../token-engine/src/tokens/schema.js';
+import { flatten, parseAlias, mergeForTheme, COMPOSITE_TYPES } from '@brand-system-studio/token-engine';
 
 // path -> the path it directly aliases to, if any (composite sub-fields
 // included, since a sub-field can itself be an alias string).

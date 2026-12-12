@@ -1,0 +1,19 @@
+{
+  "name": "@brand-system-studio/renderers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Channel-appropriate render adapters (landing page, social, display ad, email) that embed live, resolved token values into markup. Extracted from campaign-fixture in Phase 1A so reusable rendering logic is independent of any one brand's fixture data.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@brand-system-studio/token-engine": "^0.1.0"
+  },
+  "devDependencies": {}
+}

@@ -2,8 +2,8 @@
 // "context package" out of the canonical records produced by brand-model
 // and token-engine — not a bespoke export format invented just for this
 // package. Every file in here is either the canonical record itself
-// (serialized), or a real render of it (see renderAdapters.js) — nothing
-// here is hand-typed placeholder content.
+// (serialized), or a real render of it (see @brand-system-studio/renderers)
+// — nothing here is hand-typed placeholder content.
 //
 // Every file is labeled with one of four kinds, matching the brief's own
 // vocabulary:
@@ -21,9 +21,8 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { exportThemeTokens } from '../../token-engine/src/export/dtcgExport.js';
-import { buildThemedCSS } from '../../token-engine/src/export/cssExport.js';
-import { renderDeliverable } from '../../campaign-fixture/src/renderAdapters.js';
+import { exportThemeTokens, buildThemedCSS } from '@brand-system-studio/token-engine';
+import { renderDeliverable } from '@brand-system-studio/renderers';
 
 const PACKAGE_SCHEMA_VERSION = 1;
 

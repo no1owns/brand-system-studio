@@ -1,14 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildNordlightBrand } from '../../campaign-fixture/src/brand.js';
-import { buildLaunchCampaign } from '../../campaign-fixture/src/campaign.js';
-import { renderDeliverable } from '../../campaign-fixture/src/renderAdapters.js';
-import { resolveToken } from '../../token-engine/src/tokens/project.js';
-import { colorToCss } from '../../token-engine/src/tokens/serialize.js';
-import { validateDeliverableRevision, validateIntentionalOverride } from '../../brand-model/src/schema.js';
-import { computeAffected, findImpactedDeliverables, proposeRevisionsForChange } from '../src/impact.js';
-import { buildAliasGraph, transitivelyAffected } from '../src/aliasGraph.js';
+import { buildNordlightBrand, buildLaunchCampaign } from '@brand-system-studio/campaign-fixture';
+import { renderDeliverable } from '@brand-system-studio/renderers';
+import { resolveToken, colorToCss } from '@brand-system-studio/token-engine';
+import { validateDeliverableRevision, validateIntentionalOverride } from '@brand-system-studio/brand-model';
+import { computeAffected, findImpactedDeliverables, proposeRevisionsForChange, buildAliasGraph, transitivelyAffected } from '../src/index.js';
 
 function freshFixture() {
   const brandResult = buildNordlightBrand();

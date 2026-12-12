@@ -1,11 +1,11 @@
-// Phase 0, Step F/H render adapters: each function pulls the CURRENT
-// resolved value of a brand token and embeds it in channel-appropriate
-// markup. Nothing here hand-types a hex code or a pixel size — every
-// visual value traces back to resolveToken/colorToCss/dimensionToCss, so
-// re-running these after a token change (Step G) produces genuinely
-// different output, not a stale copy.
-import { resolveToken } from '../../token-engine/src/tokens/project.js';
-import { colorToCss, dimensionToCss } from '../../token-engine/src/tokens/serialize.js';
+// Phase 1A: extracted from campaign-fixture (Phase 0 Steps F/H) into its own
+// package — see docs/DECISIONS.md D11. Nothing in here is Nordlight-specific
+// or fixture-specific: every value is a function parameter (system, theme,
+// identity, channel options). Each function pulls the CURRENT resolved
+// value of a brand token and embeds it in channel-appropriate markup —
+// nothing hand-types a hex code or a pixel size — so re-running these after
+// a token change produces genuinely different output, not a stale copy.
+import { resolveToken, colorToCss, dimensionToCss } from '@brand-system-studio/token-engine';
 
 function color(system, theme, path) {
   const r = resolveToken(path, system, theme);

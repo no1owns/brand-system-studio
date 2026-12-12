@@ -180,3 +180,20 @@ portable standalone export (the other three channels' content lives in their
 `deliverables/*.json` editable-source records, not as separately-exported standalone
 files); the vendored ZIP writer is text-only, so the preview PNG ships alongside the
 archive rather than inside it; no package integrity/checksum mechanism exists yet.
+
+# Phase 1A
+
+## Workspace consolidation (D10, D11)
+
+| Command | Result |
+| --- | --- |
+| `npm install` (repo root, first run — no root `package.json`/`node_modules` existed before) | Created `node_modules/@brand-system-studio/{token-engine,brand-model,renderers,campaign-fixture,change-impact,portability}` as real symlinks to each `packages/*` directory. `package-lock.json` generated and committed. |
+| `npm test --workspaces --if-present` (repo root, one command) | Runs all six packages' `test` scripts in sequence. **135/135 pass**: token-engine 96, brand-model 18, campaign-fixture 6, change-impact 5, portability 5, renderers 5 (new). |
+| `node --test tests/*.test.mjs` run individually in each of the six package directories (same command, same counts) | Confirms the root command isn't hiding a per-package resolution difference — each package resolves its own workspace dependencies identically whether run from its own directory or orchestrated from the root. |
+
+**What actually changed, concretely:**
+- Every package gained a `src/index.js` barrel and an `"exports": {".": "./src/index.js"}` field — a deep import like `@brand-system-studio/token-engine/src/tokens/project.js` now genuinely fails from another workspace package (verified: this is how the refactor caught every remaining relative cross-package import — each one had to be rewritten to a barrel import or the package wouldn't resolve under `npm test`).
+- `packages/renderers` is new (extracted from `campaign-fixture`, D11). `campaign-fixture` and `portability` both now import `renderDeliverable`/etc. from it instead of from `campaign-fixture/src/renderAdapters.js`, which no longer exists.
+- Every `package.json`'s `dependencies`/`devDependencies` now reflects the *real* import graph found in Phase 1A's inventory (`docs/WORKLOG.md`): e.g. `change-impact`'s `dependencies` lists only `token-engine`+`brand-model` (what its `src/` actually imports), with `campaign-fixture`+`renderers` in `devDependencies` (only its `scripts/`+`tests/` touch them) — this distinction is not cosmetic, it's the literal boundary the inventory grep found.
+
+**Test count accounting:** 130 (Phase 0 final) → 135 (Phase 1A so far) = +5, all from `packages/renderers/tests/renderAdapters.test.mjs`, the new dedicated test suite proving the extracted renderer works against a generic, non-Nordlight brand. No existing test was deleted, skipped, or weakened to make the refactor pass — every one of the original 130 still runs, now via its package's updated (but behavior-identical) import paths.
